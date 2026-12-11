@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dce8f2">
+  <title>About | SITE1101 Portfolio</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/about-winter.css">
+  <link rel="stylesheet" href="assets/css/navigation-winter.css">
+  <script src="assets/js/about-snowfall.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/about-passport.js" defer></script>
+</head>
+<body class="about-snowfall-page about-winter-page">
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="SITE1101 Portfolio home">
+      <span class="wordmark__mark" aria-hidden="true">S</span>
+      <span>SITE1101 <span class="wordmark__light">PORTFOLIO</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="projects.html">Projects</a>
+      <a class="site-nav__play" href="play.html"><span class="site-nav__play-icon" aria-hidden="true">▶</span><span>Play Snow Rush</span></a>
+    </nav>
+  </header>
+
+  <main class="about-page about-page--personal">
+    <canvas class="about-snowfall" data-about-snowfall aria-hidden="true"></canvas>
+    <section class="about-intro personal-intro" aria-labelledby="about-title">
+      <h1 class="about-title" id="about-title">Fidan Huseynzade</h1>
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Computer Science · ADA University</p>
+      <p class="about-lead">I started coding in sixth grade. Now I build projects at ADA University, debate at Model UN, and make things on the web and with clay.</p>
+    </section>
+
+    <section class="alpine-passport" aria-labelledby="passport-title" data-alpine-passport>
+      <div class="passport__cover">
+        <div class="passport__identity">
+          <img class="passport__portrait" src="assets/img/profile.jpg" alt="Portrait of Fidan Huseynzade" width="800" height="1200">
+          <div class="passport__nameplate">
+            <p class="passport__eyebrow">ALPINE ACHIEVEMENT PASSPORT</p>
+            <h2 id="passport-title">Fidan Huseynzade</h2>
+            <p class="passport__affiliation">Computer Science <span aria-hidden="true">·</span> ADA University</p>
+          </div>
+        </div>
+        <div class="passport__seal" aria-label="ADA University alpine explorer">
+          <span class="passport__seal-mark" aria-hidden="true">A</span>
+          <span>ADA<br>ALPINE CLUB</span>
+        </div>
+        <span class="passport__serial" aria-hidden="true">NO. 0006 · WINTER EDITION</span>
+      </div>
+
+      <div class="passport__inside">
+        <div class="passport__heading">
+          <div>
+            <p class="passport__eyebrow">YOUR MOUNTAIN JOURNAL</p>
+            <h3>Six trails. Six keepsake stamps.</h3>
+            <p>Explore each chapter of my story to collect its alpine stamp.</p>
+          </div>
+          <div class="passport__progress-copy">
+            <strong data-passport-count>0 / 6</strong>
+            <span>stamps collected</span>
+          </div>
+        </div>
+
+        <div class="passport__progress-track" role="progressbar" aria-label="Alpine passport progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" data-passport-progress>
+          <span data-passport-progress-fill></span>
+        </div>
+        <p class="passport__status" data-passport-status aria-live="polite">Your first stamp is waiting just below.</p>
+
+        <ol class="passport-stamps" aria-label="Achievement passport stamps">
+          <li>
+            <a class="passport-stamp passport-stamp--code" href="#achievement-programming" data-passport-stamp="programming">
+              <span class="passport-stamp__seal" aria-hidden="true"><span>&lt;/&gt;</span></span>
+              <span class="passport-stamp__name">Programming</span>
+              <span class="passport-stamp__state" data-passport-state>Explore to collect</span>
+            </a>
+          </li>
+          <li>
+            <a class="passport-stamp passport-stamp--diplomacy" href="#achievement-diplomacy" data-passport-stamp="diplomacy">
+              <span class="passport-stamp__seal" aria-hidden="true"><span>UN</span></span>
+              <span class="passport-stamp__name">Diplomacy</span>
+              <span class="passport-stamp__state" data-passport-state>Explore to collect</span>
+            </a>
+          </li>
+          <li>
+            <a class="passport-stamp passport-stamp--leadership" href="#achievement-leadership" data-passport-stamp="leadership">
+              <span class="passport-stamp__seal" aria-hidden="true"><span>★</span></span>
+              <span class="passport-stamp__name">Leadership</span>
+              <span class="passport-stamp__state" data-passport-state>Explore to collect</span>
+            </a>
+          </li>
+          <li>
+            <a class="passport-stamp passport-stamp--languages" href="#achievement-languages" data-passport-stamp="languages">
+              <span class="passport-stamp__seal" aria-hidden="true"><span>DE</span></span>
+              <span class="passport-stamp__name">Languages</span>
+              <span class="passport-stamp__state" data-passport-state>Explore to collect</span>
+            </a>
+          </li>
+          <li>
+            <a class="passport-stamp passport-stamp--creativity" href="#achievement-creativity" data-passport-stamp="creativity">
+              <span class="passport-stamp__seal" aria-hidden="true"><span>✦</span></span>
+              <span class="passport-stamp__name">Creativity</span>
+              <span class="passport-stamp__state" data-passport-state>Explore to collect</span>
+            </a>
+          </li>
+          <li>
+            <a class="passport-stamp passport-stamp--robotics" href="#achievement-robotics" data-passport-stamp="robotics">
+              <span class="passport-stamp__seal" aria-hidden="true"><span>EV3</span></span>
+              <span class="passport-stamp__name">Robotics</span>
+              <span class="passport-stamp__state" data-passport-state>Explore to collect</span>
+            </a>
+          </li>
+        </ol>
+
+        <div class="passport-certificate" data-passport-certificate hidden>
+          <span class="passport-certificate__crystal" aria-hidden="true">✧</span>
+          <div>
+            <p class="passport__eyebrow">ALPINE EXPLORER · CERTIFIED</p>
+            <h3>Every trail tells your story.</h3>
+            <p>Congratulations, Fidan! You explored all six chapters and earned your Alpine Explorer title.</p>
+          </div>
+          <span class="passport-certificate__mountain" aria-hidden="true">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="passport-award" data-passport-award aria-labelledby="passport-award-title">
+      <div class="passport-award__snow" aria-hidden="true"></div>
+      <button class="passport-award__close" type="button" aria-label="Close Alpine Explorer certificate" data-passport-close>×</button>
+      <div class="passport-award__content">
+        <p class="passport__eyebrow">ADA ALPINE CLUB · WINTER EDITION</p>
+        <div class="passport-award__crest" aria-hidden="true">✦</div>
+        <p class="passport-award__kicker">CERTIFICATE OF EXPLORATION</p>
+        <h2 id="passport-award-title">Alpine Explorer</h2>
+        <p class="passport-award__message">Presented to <strong>Fidan Huseynzade</strong> for exploring all six achievement trails with curiosity, courage, and creativity.</p>
+        <div class="passport-award__signature"><span>ADA University</span><span>Six trails · One bright journey</span></div>
+      </div>
+    </dialog>
+
+    <section class="about-intro personal-intro" aria-labelledby="snow-rush-link-title">
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> A WINTER FESTIVAL ARCADE RUN</p>
+      <h2 class="about-title" id="snow-rush-link-title">Ready for the mountain?</h2>
+      <p class="about-lead">Race through a snow-covered ADA campus, link aerial tricks, and outrun the avalanche in my playable ski game.</p>
+      <a class="button button--primary" href="play.html">Play ADA Snow Rush <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="campaign personal-campaign" aria-labelledby="campaign-title">
+      <div class="campaign__copy" id="achievement-leadership" data-passport-achievement="leadership">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> STUDENT LEADERSHIP</p>
+        <h2 class="campaign__title" id="campaign-title">Vote Fidan<span>.</span></h2>
+        <p class="campaign__description">I ran for ADA School Student Council president. My campaign account, <a class="campaign__handle" href="https://www.instagram.com/votefidanstuco/" target="_blank" rel="noopener noreferrer">@votefidanstuco</a>, reached 10,000 people on Instagram.</p>
+      </div>
+      <div class="campaign__reach" aria-label="10,000 people reached on Instagram">
+        <span class="campaign__number" data-count-up="10000">10,000</span>
+        <span class="campaign__label">people reached on Instagram</span>
+      </div>
+      <div class="campaign__gallery" aria-label="Photos and artwork from the Vote Fidan Instagram account">
+        <figure>
+          <a href="https://www.instagram.com/votefidanstuco/reel/DQWebLBiPRz/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/img/votefidan-instagram-outreach.jpg" alt="Students wearing Vote Fidan shirts during campaign outreach" width="361" height="640" loading="lazy">
+          </a>
+          <figcaption>Campaign outreach · Instagram Reel</figcaption>
+        </figure>
+        <figure>
+          <a href="https://www.instagram.com/votefidanstuco/p/DRjlahDiHI9/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/img/votefidan-instagram-vote-graphic.jpg" alt="Vote Fidan campaign graphic encouraging people to use their vote" width="637" height="640" loading="lazy">
+          </a>
+          <figcaption>“Use your vote” · Instagram post</figcaption>
+        </figure>
+        <figure>
+          <a href="https://www.instagram.com/votefidanstuco/reel/DRiFHfniA0O/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/img/votefidan-instagram-candidate.jpg" alt="Fidan speaking at an event beside the ADA School Student Council candidate display" width="361" height="640" loading="lazy">
+          </a>
+          <figcaption>Candidate event · Instagram Reel</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="personal-experiences" aria-labelledby="experiences-title">
+      <div class="section-heading">
+        <p class="eyebrow">MILESTONES &amp; THINGS I MAKE</p>
+        <h2 id="experiences-title">A few things I’m proud of</h2>
+      </div>
+
+      <div class="personal-grid">
+        <article class="personal-card personal-card--math">
+          <p class="eyebrow">MATHEMATICS</p>
+          <h3>Mathematics Olympiad winner</h3>
+          <p>I like questions that force me to abandon my first approach and look for a pattern I missed.</p>
+        </article>
+
+        <article class="personal-card personal-card--bot" id="achievement-programming" data-passport-achievement="programming">
+          <p class="eyebrow">AI OLYMPIAD</p>
+          <h3>Telegram Image Bot</h3>
+          <p>I won an AI olympiad with a bot that takes a text prompt in Telegram and sends back a generated image.</p>
+        </article>
+
+        <article class="personal-card personal-card--mun" id="achievement-diplomacy" data-passport-achievement="diplomacy">
+          <p class="eyebrow">MODEL UNITED NATIONS</p>
+          <h3>Secretary-General · ADASIMUN’24</h3>
+          <p>I represented Syria at ADASIMUN’23. I took several breaks from MUN and came back each time. I went on to co-chair at ModelCOP29 and moderate at XXI IMUN before returning to ADASIMUN as Secretary-General.</p>
+          <div class="mun-card__gallery" aria-label="Model United Nations photos">
+            <img src="assets/img/mun-debate-photo.png" alt="Fidan taking part in a Model United Nations debate" width="1091" height="768" loading="lazy">
+            <img src="assets/img/mun-delegates-photo.png" alt="Fidan representing Sudan with fellow delegates at Model United Nations" width="768" height="827" loading="lazy">
+          </div>
+        </article>
+
+        <article class="personal-card german-card" id="achievement-languages" data-passport-achievement="languages">
+          <p class="eyebrow">LANGUAGE LEARNING</p>
+          <h3>German on Duolingo</h3>
+          <p class="german-card__record">751-day streak recorded in this screenshot</p>
+          <img class="german-card__proof" src="assets/img/german-streak.png" alt="Duolingo screenshot showing a 751-day streak" width="1264" height="1330" loading="lazy">
+          <details class="german-card__extra">
+            <summary>Tap to reveal a German phrase</summary>
+            <p class="german-card__phrase" lang="de">Ich lerne Deutsch, Schritt für Schritt.</p>
+            <p class="german-card__translation">“I’m learning German, step by step.”</p>
+          </details>
+        </article>
+
+        <article class="personal-card personal-card--robotics" id="achievement-robotics" data-passport-achievement="robotics">
+          <div class="robotics-card__image">
+            <img src="assets/img/robot-track.jpg" alt="EV3 robot following a black tape line on its course" width="480" height="360" loading="lazy">
+          </div>
+          <div>
+            <p class="eyebrow">ROBOTICS &amp; ENGINEERING</p>
+            <h3>Teaching a robot to find its way</h3>
+            <p>I worked on a JavaScript program that uses an EV3 color sensor and reflected-light readings to guide a robot along a black tape line.</p>
+            <a class="robotics-card__link" href="projects.html">Explore the robotics project <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="personal-card sculpture-card" id="achievement-creativity" data-passport-achievement="creativity">
+          <div class="sculpture-card__gallery" aria-label="Sculpture website designs">
+            <figure>
+              <img src="assets/img/sculpture-home.png" alt="Homepage design from Fidan's sculpture website project" width="600" height="816" loading="lazy">
+              <figcaption>Sculpture website homepage</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/sculpture-tutorial.png" alt="Illustrated tutorial page design from the sculpture website" width="698" height="980" loading="lazy">
+              <figcaption>Step-by-step tutorial design</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/sculpture-questions.png" alt="Questions page design from the sculpture website" width="582" height="836" loading="lazy">
+              <figcaption>Sculpture questions page</figcaption>
+            </figure>
+          </div>
+          <div class="sculpture-card__copy">
+            <p class="eyebrow">SCULPTURE &amp; WEB DESIGN</p>
+            <h3>Sculpture Website</h3>
+            <p>I compared four beginner sculpture resources starting in 2023. In 2024, I used that research to design a website around step-by-step tutorials, tips, and information about sculptors.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mun-record" aria-labelledby="mun-record-title">
+      <div class="section-heading">
+        <p class="eyebrow">MODEL UNITED NATIONS</p>
+        <h2 id="mun-record-title">My MUN journey</h2>
+      </div>
+
+      <h3 class="mun-record__subheading">Leadership</h3>
+      <ul class="mun-leadership">
+        <li>
+          <h4>ADASIMUN’24</h4>
+          <p>Secretary-General</p>
+        </li>
+        <li>
+          <h4>ModelCOP29</h4>
+          <p>Co-chair · PAICC · DAIS</p>
+        </li>
+        <li>
+          <h4>XXI IMUN</h4>
+          <p>Moderator · ICJ · DAIS</p>
+        </li>
+      </ul>
+
+      <details class="mun-record__details">
+        <summary>View all MUN experiences</summary>
+        <ol class="mun-conference-list">
+          <li>
+            <h4>Oxford MUN’23</h4>
+            <p><span>Delegation</span>El Salvador</p>
+            <p><span>Committee</span>UNGA</p>
+          </li>
+          <li>
+            <h4>132–134 MUN</h4>
+            <p><span>Delegation</span>Sudan</p>
+            <p><span>Committee</span>UNGA</p>
+            <p class="mun-conference-list__award">Honourable Mention</p>
+          </li>
+          <li>
+            <h4>ADASIMUN’23</h4>
+            <p><span>Delegation</span>Syria</p>
+            <p><span>Committee</span>UNGA</p>
+          </li>
+          <li>
+            <h4>Sabis Sun’23 MUN</h4>
+            <p><span>Delegation</span>France</p>
+            <p><span>Committee</span>UNGA</p>
+            <p class="mun-conference-list__award">Honourable Mention</p>
+          </li>
+          <li>
+            <h4>MTK MUN</h4>
+            <p><span>Delegation</span>Afghanistan</p>
+            <p><span>Committee</span>ECOSOC</p>
+            <p class="mun-conference-list__award">Distinguished Delegate</p>
+          </li>
+          <li>
+            <h4>Landau MUN Vol. 2</h4>
+            <p><span>Delegation</span>South Korea and France</p>
+            <p><span>Committee</span>Ad Hoc</p>
+          </li>
+          <li>
+            <h4>7th Pilot MUN</h4>
+            <p><span>Delegation</span>South Korea</p>
+            <p><span>Committee</span>ECOSOC</p>
+            <p class="mun-conference-list__award">Honourable Mention</p>
+          </li>
+          <li>
+            <h4>Oxbridge IMUN’23 Vol. 2</h4>
+            <p><span>Delegation</span>Cinderella</p>
+            <p><span>Committee</span>Disney committee</p>
+            <p class="mun-conference-list__award">Best Character</p>
+          </li>
+          <li>
+            <h4>Charity MUN</h4>
+            <p><span>Delegation</span>France</p>
+            <p><span>Committee</span>UN Women</p>
+            <p class="mun-conference-list__award">Best Delegate</p>
+          </li>
+          <li>
+            <h4>SOMUN</h4>
+            <p><span>Delegation</span>National Transitional Council</p>
+            <p><span>Committee</span>HSC</p>
+            <p class="mun-conference-list__award">Outstanding Delegate</p>
+          </li>
+          <li>
+            <h4>Justice IMUN</h4>
+            <p><span>Delegation</span>USA</p>
+            <p><span>Committee</span>UNICEF</p>
+            <p class="mun-conference-list__award">Best Delegate</p>
+          </li>
+          <li>
+            <h4>Dunya MUN</h4>
+            <p><span>Role</span>USA advocate</p>
+            <p><span>Committee</span>ICJ</p>
+          </li>
+          <li>
+            <h4>6th School MUN</h4>
+            <p><span>Delegation</span>USA</p>
+            <p><span>Committee</span>HSC</p>
+            <p class="mun-conference-list__award">Honourable Mention</p>
+          </li>
+          <li>
+            <h4>EAS MUN’24</h4>
+            <p><span>Delegation</span>Denmark and USA</p>
+            <p><span>Committee</span>HSC</p>
+            <p class="mun-conference-list__award">Golden Delegate</p>
+          </li>
+          <li>
+            <h4>Oxford MUN</h4>
+            <p><span>Delegation</span>UK</p>
+            <p><span>Committee</span>HMSC</p>
+            <p class="mun-conference-list__award">Distinguished Delegate</p>
+          </li>
+          <li>
+            <h4>Oxbridge IMUN’24</h4>
+            <p><span>Delegation</span>USA</p>
+            <p><span>Committee</span>OHCHR</p>
+            <p class="mun-conference-list__award">Best Delegate</p>
+          </li>
+          <li>
+            <h4>One World Nexus IMUN</h4>
+            <p><span>Delegation</span>Italy</p>
+            <p><span>Committee</span>UNGA</p>
+            <p class="mun-conference-list__award">Outstanding Delegate</p>
+          </li>
+        </ol>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Fidan Huseynzade</span>
+    <span>Made for SITE1101 <span aria-hidden="true">✦</span></span>
+  </footer>
+</body>
+</html>

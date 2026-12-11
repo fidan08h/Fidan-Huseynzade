@@ -1,0 +1,985 @@
+.snow-rush-page {
+  --rush-cyan: #7de8f4;
+  --rush-blue: #83b9ff;
+  --rush-gold: #ffd27b;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgb(47 121 171 / 17%), transparent 34%),
+    radial-gradient(ellipse at 15% 55%, rgb(31 77 124 / 14%), transparent 42%),
+    #0c1525;
+}
+
+.snow-rush-page .site-header,
+.snow-rush-page .site-footer {
+  width: min(1320px, calc(100% - 72px));
+}
+
+.snow-rush {
+  width: min(1320px, calc(100% - 72px));
+  margin: 0 auto;
+  padding: 46px 0 76px;
+}
+
+.snow-rush__intro {
+  margin-bottom: 27px;
+}
+
+.snow-rush__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: #9aaec6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.snow-rush__eyebrow > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rush-cyan);
+  box-shadow: 0 0 14px var(--rush-cyan);
+}
+
+.snow-rush__title-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.snow-rush__title-row h1 {
+  margin: 0;
+  font: 800 clamp(38px, 5vw, 66px)/1 "Manrope", sans-serif;
+  letter-spacing: -.075em;
+}
+
+.snow-rush__title-row h1 em,
+.snow-rush__panel h2 em {
+  color: var(--rush-cyan);
+  font-style: normal;
+}
+
+.snow-rush__title-row p {
+  margin: 12px 0 0;
+  color: #a7b5ca;
+  font-size: 14px;
+}
+
+.snow-rush__best {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 15px;
+  border: 1px solid rgb(125 232 244 / 20%);
+  border-radius: 8px;
+  background: rgb(16 34 55 / 78%);
+  color: #a9bad0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+
+.snow-rush__best strong {
+  color: var(--rush-gold);
+  font: 700 17px/1 "Manrope", sans-serif;
+  letter-spacing: .04em;
+}
+
+.snow-rush__cabinet {
+  overflow: hidden;
+  border: 1px solid rgb(125 232 244 / 23%);
+  border-radius: 12px;
+  background: #101e32;
+  box-shadow: 0 28px 95px rgb(1 7 17 / 55%), 0 0 40px rgb(71 172 219 / 8%);
+}
+
+.snow-rush__hud {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr .8fr 1.4fr .8fr;
+  gap: 1px;
+  min-height: 65px;
+  border-bottom: 1px solid rgb(125 232 244 / 15%);
+  background: rgb(125 232 244 / 10%);
+}
+
+.snow-rush__hud > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 17px;
+  background: #101e32;
+}
+
+.snow-rush__hud span,
+.snow-rush__minimap > span {
+  color: #71859f;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.snow-rush__hud strong {
+  overflow: hidden;
+  color: #f3f8ff;
+  font: 700 16px/1 "Manrope", sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.snow-rush__hud strong small {
+  color: #91a5bd;
+  font: 500 10px "DM Sans", sans-serif;
+}
+
+.snow-rush__hud > div:first-child strong {
+  color: var(--rush-gold);
+}
+
+.snow-rush__hud > div:nth-child(3) strong {
+  color: #ff8291;
+  letter-spacing: .08em;
+}
+
+.snow-rush__progress i {
+  overflow: hidden;
+  height: 4px;
+  border-radius: 4px;
+  background: #25364e;
+}
+
+.snow-rush__progress i b {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6cc9ed, #bba8ff);
+  transition: width 150ms linear;
+}
+
+.snow-rush__viewport {
+  position: relative;
+  overflow: hidden;
+  min-height: 380px;
+  aspect-ratio: 16 / 8.3;
+  background: #9bd8ed;
+  isolation: isolate;
+}
+
+.snow-rush__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.snow-rush__level {
+  position: absolute;
+  top: 17px;
+  left: 18px;
+  padding: 8px 11px;
+  border: 1px solid rgb(229 247 255 / 27%);
+  border-radius: 5px;
+  background: rgb(8 20 38 / 55%);
+  color: #edf7ff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-shadow: 0 1px 5px #0c1a2c;
+}
+
+.snow-rush__level b {
+  color: var(--rush-cyan);
+}
+
+.snow-rush__toast {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  color: white;
+  font: 800 clamp(15px, 2.4vw, 27px)/1 "Manrope", sans-serif;
+  letter-spacing: .08em;
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+  text-shadow: 0 3px 20px #22668a;
+  transform: translate(-50%, 10px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.snow-rush__toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.snow-rush__minimap {
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  width: 100px;
+  padding: 9px 10px 10px;
+  border: 1px solid rgb(231 246 255 / 25%);
+  border-radius: 7px;
+  background: rgb(8 20 38 / 55%);
+}
+
+.snow-rush__minimap > span {
+  display: block;
+  margin-bottom: 7px;
+  color: #d3e2f2;
+  font-size: 7px;
+}
+
+.snow-rush__minimap > div {
+  position: relative;
+  height: 30px;
+  border-bottom: 1px solid rgb(206 235 255 / 50%);
+}
+
+.snow-rush__minimap > div::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: rgb(217 240 255 / 35%);
+  content: "";
+  transform: rotate(12deg);
+}
+
+.snow-rush__minimap i,
+.snow-rush__minimap b {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: var(--rush-cyan);
+  box-shadow: 0 0 10px var(--rush-cyan);
+  transform: translateX(-50%);
+}
+
+.snow-rush__minimap i {
+  bottom: 2px;
+  transition: left 120ms linear;
+}
+
+.snow-rush__minimap b {
+  top: 1px;
+  background: var(--rush-gold);
+  box-shadow: 0 0 10px var(--rush-gold);
+}
+
+.snow-rush__overlay {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(90deg, rgb(5 15 31 / 83%), rgb(7 20 38 / 63%) 57%, rgb(7 20 38 / 28%));
+  transition: opacity 250ms ease, visibility 250ms ease;
+}
+
+.snow-rush__overlay[hidden] {
+  display: none;
+}
+
+.snow-rush__overlay.is-dismissed {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.snow-rush__panel {
+  width: min(100%, 560px);
+  margin-right: auto;
+  padding: clamp(16px, 4vw, 38px);
+}
+
+.snow-rush__panel .snow-rush__eyebrow {
+  font-size: 9px;
+}
+
+.snow-rush__panel h2 {
+  margin: 0 0 14px;
+  font: 800 clamp(36px, 5vw, 60px)/.98 "Manrope", sans-serif;
+  letter-spacing: -.07em;
+}
+
+.snow-rush__panel > p:not(.snow-rush__eyebrow, .snow-rush__instructions) {
+  max-width: 420px;
+  margin: 0;
+  color: #bfccdc;
+  font-size: clamp(12px, 1.2vw, 14px);
+  line-height: 1.7;
+}
+
+.snow-rush__level-picker {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.snow-rush__level-picker button {
+  padding: 8px 10px;
+  border: 1px solid rgb(202 228 255 / 23%);
+  border-radius: 4px;
+  background: rgb(23 45 70 / 65%);
+  color: #cfdaea;
+  cursor: pointer;
+  font: 700 9px "DM Sans", sans-serif;
+  letter-spacing: .08em;
+}
+
+.snow-rush__level-picker button[aria-pressed="true"] {
+  border-color: var(--rush-cyan);
+  color: var(--rush-cyan);
+}
+
+.snow-rush__level-picker button:disabled {
+  cursor: not-allowed;
+  opacity: .4;
+}
+
+.snow-rush__button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  font: 700 12px "DM Sans", sans-serif;
+}
+
+.snow-rush__button--primary {
+  background: linear-gradient(115deg, #91f0f0, #9dd5ff);
+  color: #10233b;
+  box-shadow: 0 7px 25px rgb(86 207 231 / 22%);
+}
+
+.snow-rush__button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.snow-rush__instructions {
+  margin: 14px 0 0;
+  color: #91a6bf;
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.snow-rush__instructions b {
+  padding-inline: 3px;
+  color: var(--rush-cyan);
+}
+
+.snow-rush__controls {
+  position: relative;
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 15px;
+  border-top: 1px solid rgb(125 232 244 / 13%);
+  background: #101b2c;
+}
+
+.snow-rush__control-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.snow-rush__control-group button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #c4d2e3;
+  cursor: pointer;
+  font: 600 12px "DM Sans", sans-serif;
+}
+
+.snow-rush__control-group button:hover {
+  border-color: rgb(125 232 244 / 22%);
+  background: rgb(125 232 244 / 5%);
+  color: var(--rush-cyan);
+}
+
+.snow-rush__music {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.snow-rush__music label {
+  color: #9fb0c5;
+  font-size: 9px;
+}
+
+.snow-rush__music input {
+  width: 76px;
+  accent-color: var(--rush-cyan);
+}
+
+.snow-rush__soundtrack-link {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  color: #a9bed3;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.snow-rush__soundtrack-link:hover {
+  color: var(--rush-cyan);
+}
+
+.snow-rush__soundtrack-link:focus-visible {
+  outline: 2px solid #9af4ff;
+  outline-offset: 3px;
+}
+
+.snow-rush__control-group button span {
+  font-size: 10px;
+}
+
+.snow-rush__controls > p {
+  margin: 0;
+  color: #8094ac;
+  font-size: 10px;
+}
+
+.snow-rush__touch {
+  display: none;
+}
+
+.snow-rush__below {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  align-items: center;
+  gap: 7vw;
+  padding: 76px 2vw 0;
+}
+
+.snow-rush__below .snow-rush__eyebrow {
+  font-size: 9px;
+}
+
+.snow-rush__below h2 {
+  margin: 0;
+  font: 700 clamp(28px, 3.4vw, 44px)/1.14 "Manrope", sans-serif;
+  letter-spacing: -.055em;
+}
+
+.snow-rush__runs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.snow-rush__runs li {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 9%);
+}
+
+.snow-rush__runs li > span {
+  color: #61758f;
+  font: 700 12px "Manrope", sans-serif;
+}
+
+.snow-rush__runs li div {
+  display: grid;
+  gap: 4px;
+}
+
+.snow-rush__runs li b {
+  color: #e8f1fb;
+  font-size: 13px;
+}
+
+.snow-rush__runs li small {
+  color: #8293aa;
+  font-size: 10px;
+}
+
+.snow-rush__runs li small[data-run-record] {
+  color: #a9bed3;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+}
+
+.snow-rush__runs li i {
+  color: #8193aa;
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.snow-rush__runs li.is-unlocked i {
+  color: var(--rush-cyan);
+}
+
+.snow-rush__runs li.is-complete i {
+  color: var(--rush-gold);
+}
+
+.snow-rush__achievement-panel {
+  grid-column: 2;
+  margin-top: -28px;
+}
+
+.snow-rush__achievement-panel .snow-rush__eyebrow {
+  margin-bottom: 10px;
+}
+
+.snow-rush__achievement-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.snow-rush__achievement-list span {
+  padding: 7px 9px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 4px;
+  color: #78889d;
+  font-size: 9px;
+}
+
+.snow-rush__achievement-list .is-earned {
+  border-color: rgb(255 210 123 / 35%);
+  color: var(--rush-gold);
+}
+
+.snow-rush-page .site-footer {
+  padding-bottom: 30px;
+}
+
+.snow-rush__button:focus-visible,
+.snow-rush__control-group button:focus-visible,
+.snow-rush__level-picker button:focus-visible,
+.snow-rush__touch button:focus-visible {
+  outline: 2px solid #9af4ff;
+  outline-offset: 3px;
+}
+
+.snow-rush__cabinet:fullscreen {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  width: 100vw;
+  height: 100svh;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+}
+
+.snow-rush__cabinet:fullscreen .snow-rush__viewport {
+  position: relative;
+  inset: auto;
+  min-height: 0;
+  height: auto;
+  flex: 1 1 auto;
+  aspect-ratio: auto;
+}
+
+@media (max-width: 900px) {
+  .snow-rush-page .site-header,
+  .snow-rush-page .site-footer,
+  .snow-rush {
+    width: calc(100% - 42px);
+  }
+
+  .snow-rush__hud {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .snow-rush__below {
+    gap: 35px;
+    padding-inline: 0;
+  }
+
+  .snow-rush__achievement-panel {
+    margin-top: -15px;
+  }
+
+  .snow-rush__viewport {
+    min-height: 360px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .snow-rush__touch {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px;
+    border-top: 1px solid rgb(125 232 244 / 12%);
+    background: #101b2c;
+  }
+
+  .snow-rush__touch button {
+    min-width: 58px;
+    min-height: 42px;
+    border: 1px solid rgb(125 232 244 / 27%);
+    border-radius: 7px;
+    background: #152840;
+    color: #ddf8ff;
+    font: 700 12px "DM Sans", sans-serif;
+    touch-action: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .snow-rush-page .site-header,
+  .snow-rush-page .site-footer,
+  .snow-rush {
+    width: calc(100% - 30px);
+  }
+
+  .snow-rush {
+    padding-top: 28px;
+  }
+
+  .snow-rush__title-row {
+    align-items: start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .snow-rush__title-row p {
+    font-size: 12px;
+  }
+
+  .snow-rush__best {
+    padding: 8px 10px;
+    font-size: 8px;
+  }
+
+  .snow-rush__hud > div {
+    padding: 9px 10px;
+  }
+
+  .snow-rush__hud strong {
+    font-size: 13px;
+  }
+
+  .snow-rush__hud span {
+    font-size: 7px;
+  }
+
+  .snow-rush__viewport {
+    min-height: 400px;
+    aspect-ratio: 4 / 5;
+  }
+
+  .snow-rush__level {
+    top: 10px;
+    left: 10px;
+    font-size: 7px;
+  }
+
+  .snow-rush__minimap {
+    right: 10px;
+    bottom: 10px;
+    width: 82px;
+  }
+
+  .snow-rush__overlay {
+    padding: 10px;
+    background: linear-gradient(90deg, rgb(5 15 31 / 87%), rgb(7 20 38 / 64%));
+  }
+
+  .snow-rush__panel {
+    padding: 16px;
+  }
+
+  .snow-rush__level-picker {
+    flex-wrap: wrap;
+    margin: 13px 0;
+  }
+
+  .snow-rush__level-picker button {
+    padding: 7px;
+    font-size: 8px;
+  }
+
+  .snow-rush__instructions {
+    max-width: 280px;
+    font-size: 8px;
+  }
+
+  .snow-rush__controls {
+    min-height: 47px;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+
+  .snow-rush__control-group {
+    gap: 0;
+  }
+
+  .snow-rush__control-group button {
+    min-height: 34px;
+    justify-content: center;
+    padding-inline: 7px;
+  }
+
+  .snow-rush__control-group button span {
+    display: none;
+  }
+
+  .snow-rush__music label {
+    display: none;
+  }
+
+  .snow-rush__music input {
+    width: 56px;
+  }
+
+  .snow-rush__controls > p {
+    display: none;
+  }
+
+  .snow-rush__music {
+    gap: 3px;
+  }
+
+  .snow-rush__music input {
+    width: 45px;
+  }
+
+  .snow-rush__soundtrack-link {
+    font-size: 8px;
+  }
+
+  .snow-rush__touch {
+    gap: 8px;
+    padding: 9px 6px;
+  }
+
+  .snow-rush__touch button {
+    min-width: 0;
+    min-height: 39px;
+    flex: 1;
+    font-size: 10px;
+  }
+
+  .snow-rush__below {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-top: 48px;
+  }
+
+  .snow-rush__achievement-panel {
+    grid-column: 1;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 901px) {
+  .snow-rush-page {
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .snow-rush-page .site-header {
+    width: 100%;
+    min-height: 66px;
+    margin: 0;
+    padding-inline: clamp(24px, 4vw, 64px);
+  }
+
+  .snow-rush-page .site-footer,
+  .snow-rush__below {
+    display: none;
+  }
+
+  .snow-rush-page .site-header {
+    background: rgb(10 20 34 / 95%);
+  }
+
+  .snow-rush {
+    position: relative;
+    width: 100%;
+    height: calc(100svh - 66px);
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .snow-rush__intro {
+    position: absolute;
+    z-index: 4;
+    top: 22px;
+    left: clamp(24px, 4vw, 64px);
+    width: min(560px, 43vw);
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .snow-rush__intro > .snow-rush__eyebrow {
+    margin-bottom: 8px;
+    color: #e5f4ff;
+    text-shadow: 0 2px 9px rgb(3 14 29 / 75%);
+  }
+
+  .snow-rush__title-row {
+    align-items: start;
+  }
+
+  .snow-rush__title-row h1 {
+    font-size: clamp(32px, 3.4vw, 48px);
+    text-shadow: 0 3px 20px rgb(3 14 29 / 55%);
+  }
+
+  .snow-rush__title-row p {
+    margin-top: 6px;
+    color: #f0f7ff;
+    font-size: 12px;
+    text-shadow: 0 2px 8px rgb(3 14 29 / 85%);
+  }
+
+  .snow-rush__best {
+    position: fixed;
+    z-index: 4;
+    top: 81px;
+    right: clamp(24px, 4vw, 64px);
+    padding: 9px 13px;
+    background: rgb(7 20 36 / 62%);
+    backdrop-filter: blur(8px);
+  }
+
+  .snow-rush__cabinet {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: #d7eaf5;
+    box-shadow: none;
+  }
+
+  .snow-rush__viewport {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .snow-rush__hud {
+    position: absolute;
+    z-index: 3;
+    top: 124px;
+    right: clamp(18px, 3vw, 46px);
+    left: clamp(18px, 3vw, 46px);
+    grid-template-columns: 1fr .85fr .9fr .7fr 1.4fr .7fr;
+    gap: 7px;
+    min-height: 55px;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .snow-rush__hud > div {
+    min-height: 55px;
+    padding: 8px 13px;
+    border: 1px solid rgb(231 246 255 / 28%);
+    border-radius: 6px;
+    background: rgb(6 19 34 / 58%);
+    backdrop-filter: blur(8px);
+  }
+
+  .snow-rush__hud span {
+    color: #d5e5f0;
+  }
+
+  .snow-rush__hud strong {
+    color: #fff;
+    text-shadow: 0 1px 5px rgb(0 0 0 / 25%);
+  }
+
+  .snow-rush__hud > div:first-child strong {
+    color: #ffdf97;
+  }
+
+  .snow-rush__level {
+    z-index: 3;
+    top: 200px;
+    left: clamp(18px, 3vw, 46px);
+    background: rgb(6 19 34 / 56%);
+    backdrop-filter: blur(8px);
+  }
+
+  .snow-rush__minimap {
+    z-index: 3;
+    right: clamp(18px, 3vw, 46px);
+    bottom: 76px;
+  }
+
+  .snow-rush__overlay {
+    z-index: 2;
+    background: linear-gradient(90deg, rgb(5 15 31 / 55%), rgb(7 20 38 / 15%) 65%, transparent);
+  }
+
+  .snow-rush__panel {
+    margin-left: clamp(30px, 4.5vw, 70px);
+    padding-top: 74px;
+  }
+
+  .snow-rush__controls {
+    position: absolute;
+    z-index: 4;
+    right: clamp(18px, 3vw, 46px);
+    bottom: 17px;
+    left: clamp(18px, 3vw, 46px);
+    min-height: 43px;
+    padding: 0 4px;
+    border: 0;
+    background: linear-gradient(90deg, rgb(7 20 36 / 67%), rgb(7 20 36 / 24%));
+    backdrop-filter: blur(7px);
+  }
+
+  .snow-rush__music {
+    margin-left: auto;
+  }
+
+  .snow-rush__controls > p {
+    color: #eff8ff;
+    text-shadow: 0 1px 5px rgb(0 0 0 / 40%);
+  }
+
+  .snow-rush__control-group button {
+    color: #f4f9ff;
+  }
+
+  .snow-rush__touch {
+    display: none;
+  }
+}

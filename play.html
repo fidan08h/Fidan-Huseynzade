@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dce8f2">
+  <title>Play | ADA Snow Rush</title>
+  <link rel="preload" as="image" href="assets/img/ada-ski-resort.webp">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/snow-rush.css">
+  <link rel="stylesheet" href="assets/css/navigation-winter.css">
+  <script src="assets/js/snow-rush.js" defer></script>
+</head>
+<body class="snow-rush-page">
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="SITE1101 Portfolio home">
+      <span class="wordmark__mark" aria-hidden="true">S</span>
+      <span>SITE1101 <span class="wordmark__light">PORTFOLIO</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a class="site-nav__play" href="play.html" aria-current="page"><span class="site-nav__play-icon" aria-hidden="true">▶</span><span>Play Snow Rush</span></a>
+    </nav>
+  </header>
+
+  <main class="snow-rush">
+    <section class="snow-rush__intro" aria-labelledby="game-title">
+      <p class="snow-rush__eyebrow"><span></span> ADA UNIVERSITY · WINTER FESTIVAL</p>
+      <div class="snow-rush__title-row">
+        <div>
+          <h1 id="game-title">ADA <em>Snow Rush</em></h1>
+          <p>One campus. Three runs. Don't let the mountain catch you.</p>
+        </div>
+        <div class="snow-rush__best">PERSONAL BEST <strong data-best>000000</strong></div>
+      </div>
+    </section>
+
+    <section class="snow-rush__cabinet" aria-label="ADA Snow Rush game">
+      <div class="snow-rush__hud" aria-live="polite">
+        <div><span>RUN SCORE</span><strong data-score>000000</strong></div>
+        <div><span>SPEED</span><strong><b data-speed>0</b><small> km/h</small></strong></div>
+        <div><span>HEALTH</span><strong data-health>♥ ♥ ♥</strong></div>
+        <div><span>COMBO</span><strong data-combo>×1</strong></div>
+        <div class="snow-rush__progress"><span>RUN PROGRESS</span><strong data-progress>0%</strong><i><b data-progress-bar></b></i></div>
+        <div class="snow-rush__tokens"><span>ADA TOKENS</span><strong data-tokens>0</strong></div>
+      </div>
+
+      <div class="snow-rush__viewport" data-viewport>
+        <canvas class="snow-rush__canvas" data-canvas aria-label="Ski downhill through the ADA University winter festival."></canvas>
+        <div class="snow-rush__level" data-level>RUN 01 <b>·</b> CAMPUS SLALOM</div>
+        <div class="snow-rush__toast" data-toast aria-live="polite"></div>
+        <div class="snow-rush__overlay" data-overlay>
+          <div class="snow-rush__panel">
+            <p class="snow-rush__eyebrow"><span></span> THE NIGHT RUN STARTS HERE</p>
+            <h2 data-overlay-title>Lights out.<br><em>Skis on.</em></h2>
+            <p data-overlay-copy>Find your line through the ADA winter festival. String tricks together, thread the gates, and stay ahead of the storm.</p>
+            <div class="snow-rush__level-picker" data-level-picker aria-label="Choose a run"></div>
+            <button class="snow-rush__button snow-rush__button--primary" data-primary type="button">Start the run <span>→</span></button>
+            <p class="snow-rush__instructions">A / D or ← / → steer <b>·</b> SPACE jump <b>·</b> Q / E flip <b>·</b> SHIFT boost</p>
+          </div>
+        </div>
+        <div class="snow-rush__minimap" aria-hidden="true"><span>TRAIL MAP</span><div><i data-map-player></i><b data-map-marker></b></div></div>
+      </div>
+
+      <div class="snow-rush__controls">
+        <div class="snow-rush__control-group">
+          <button type="button" data-action="pause" aria-label="Pause game">Ⅱ <span>Pause</span></button>
+          <button type="button" data-action="restart" aria-label="Restart run">↻ <span>Restart</span></button>
+          <button type="button" data-action="mute" aria-label="Mute sound" aria-pressed="false">♫ <span data-mute-label>Sound on</span></button>
+          <button type="button" data-action="fullscreen" aria-label="Toggle fullscreen">⛶ <span>Fullscreen</span></button>
+        </div>
+        <div class="snow-rush__music">
+          <label for="music-volume">MUSIC</label>
+          <input id="music-volume" type="range" min="0" max="100" value="38" data-music-volume aria-label="Background music volume">
+          <label for="sound-volume">SFX</label>
+          <input id="sound-volume" type="range" min="0" max="100" value="70" data-sound-volume aria-label="Ski sound effects volume">
+          <a class="snow-rush__soundtrack-link" href="https://www.youtube.com/watch?v=qS8eHV7b6zw" target="_blank" rel="noopener noreferrer">Open Soundtrack ↗</a>
+        </div>
+        <p data-run-hint>Thread the glowing gates to charge your combo.</p>
+      </div>
+      <div class="snow-rush__touch" aria-label="Touch controls">
+        <button type="button" data-touch="left" aria-label="Steer left">←</button>
+        <button type="button" data-touch="jump" aria-label="Jump">JUMP</button>
+        <button type="button" data-touch="right" aria-label="Steer right">→</button>
+        <button type="button" data-touch="boost" aria-label="Boost">BOOST</button>
+      </div>
+    </section>
+
+    <section class="snow-rush__below">
+      <div>
+        <p class="snow-rush__eyebrow"><span></span> THREE RUNS · ONE WINTER NIGHT</p>
+        <h2>Make the mountain<br>remember your name.</h2>
+      </div>
+      <ol class="snow-rush__runs">
+        <li><span>01</span><div><b>Campus Slalom</b><small>Snake through the university gardens.</small><small data-run-record>NO FINISH YET</small></div><i data-run-badge="0">READY</i></li>
+        <li><span>02</span><div><b>Library Freestyle</b><small>Find the ramps. Land the tricks.</small><small data-run-record>NO FINISH YET</small></div><i data-run-badge="1">READY</i></li>
+        <li><span>03</span><div><b>ADA Avalanche</b><small>Ride the ridge. Outrun the storm.</small><small data-run-record>NO FINISH YET</small></div><i data-run-badge="2">READY</i></li>
+      </ol>
+      <div class="snow-rush__achievement-panel" aria-live="polite">
+        <p class="snow-rush__eyebrow"><span></span> MOUNTAIN BADGES</p>
+        <div class="snow-rush__achievement-list" data-achievements></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Fidan Huseynzade</span>
+    <span>Made for SITE1101 <span aria-hidden="true">✦</span></span>
+  </footer>
+</body>
+</html>

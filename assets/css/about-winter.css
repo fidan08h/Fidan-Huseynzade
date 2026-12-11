@@ -1,0 +1,1205 @@
+body.about-winter-page {
+  color-scheme: light;
+  color: #34445a;
+  background: #dce8f2;
+  --muted: #687b91;
+  --accent: #9279b4;
+  --line: rgb(93 117 143 / 20%);
+}
+
+.about-winter-page .site-header {
+  border-bottom: 1px solid rgb(255 255 255 / 62%);
+  border-radius: 0 0 18px 18px;
+  color: #314157;
+  background: rgb(244 248 252 / 76%);
+  box-shadow: 0 12px 36px rgb(44 62 85 / 10%);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+}
+
+.about-winter-page .wordmark__mark {
+  border-color: rgb(112 132 158 / 48%);
+  color: #78659d;
+}
+
+.about-winter-page .wordmark__light,
+.about-winter-page .site-nav {
+  color: #65768c;
+}
+
+.about-winter-page .site-nav a:hover,
+.about-winter-page .site-nav a[aria-current="page"] {
+  color: #846da9;
+}
+
+.about-winter-page .about-page--personal {
+  width: min(1080px, calc(100% - 96px));
+  padding-top: clamp(52px, 7vw, 88px);
+}
+
+.about-winter-page .about-page--personal::before {
+  inset: -2vh -3vw;
+  background-color: #b6c9dc;
+  background-image:
+    linear-gradient(180deg, rgb(29 44 66 / 17%) 0%, rgb(91 107 133 / 8%) 38%, rgb(255 242 242 / 5%) 70%, rgb(203 218 232 / 18%) 100%),
+    linear-gradient(90deg, rgb(34 53 77 / 20%), transparent 25%, transparent 76%, rgb(75 70 97 / 13%)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300'%3E%3Cg fill='%235b7486' opacity='.58'%3E%3Cpath d='m175 28 41 68h-23l50 57h-27l62 63H72l62-63h-27l50-57h-23zM158 216h34v84h-34z'/%3E%3Cpath d='m458 72 34 52h-18l40 43h-20l46 49H380l46-49h-20l40-43h-18zM445 216h30v84h-30z'/%3E%3Cpath d='m780 40 39 61h-21l47 51h-25l58 64H682l58-64h-25l47-51h-21zM765 216h32v84h-32z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23edf5fb' stroke-linecap='round' stroke-width='7' opacity='.74'%3E%3Cpath d='m134 153 41-69 42 69m-58 0 16-28 17 28m-92 63 75-62 75 62'/%3E%3Cpath d='m426 167 32-52 34 52m-47 0 14-22 14 22m-73 49 58-49 57 49'/%3E%3Cpath d='m740 152 40-63 39 63m-56 0 17-28 17 28m-90 64 73-64 73 64'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300'%3E%3Cg fill='%237b91a1' opacity='.64'%3E%3Cpath d='m175 28 41 68h-23l50 57h-27l62 63H72l62-63h-27l50-57h-23zM158 216h34v84h-34z'/%3E%3Cpath d='m458 72 34 52h-18l40 43h-20l46 49H380l46-49h-20l40-43h-18zM445 216h30v84h-30z'/%3E%3Cpath d='m780 40 39 61h-21l47 51h-25l58 64H682l58-64h-25l47-51h-21zM765 216h32v84h-32z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23f5f9fc' stroke-linecap='round' stroke-width='7' opacity='.8'%3E%3Cpath d='m134 153 41-69 42 69m-58 0 16-28 17 28m-92 63 75-62 75 62'/%3E%3Cpath d='m426 167 32-52 34 52m-47 0 14-22 14 22m-73 49 58-49 57 49'/%3E%3Cpath d='m740 152 40-63 39 63m-56 0 17-28 17 28m-90 64 73-64 73 64'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 71% 15%, rgb(255 206 205 / 51%), transparent 34%),
+    url("../img/alpine-twilight.webp");
+  background-repeat: no-repeat, no-repeat, repeat-x, repeat-x, no-repeat, no-repeat;
+  background-size:
+    100% 100%,
+    100% 100%,
+    1100px 34vh,
+    900px 26vh,
+    100% 100%,
+    auto max(100vh, 850px);
+  background-position:
+    center,
+    center,
+    bottom left,
+    bottom 1vh left 380px,
+    center,
+    center 54%;
+  animation: about-winter-parallax 100s ease-in-out infinite alternate;
+  will-change: transform, background-position;
+}
+
+.about-winter-page .about-snowfall {
+  box-shadow:
+    inset 0 0 100px 12px rgb(233 245 255 / 27%),
+    inset 0 0 210px 30px rgb(227 205 240 / 17%);
+}
+
+.about-winter-page .about-page--personal > section {
+  border: 1px solid rgb(255 255 255 / 62%);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgb(249 252 255 / 80%), rgb(239 246 251 / 68%));
+  box-shadow:
+    0 20px 55px rgb(43 59 81 / 12%),
+    inset 0 1px 0 rgb(255 255 255 / 76%);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+}
+
+.about-winter-page .personal-intro {
+  max-width: none;
+  padding: clamp(28px, 5vw, 54px);
+}
+
+.about-winter-page .personal-intro + .personal-intro {
+  margin-top: 26px;
+}
+
+.about-winter-page .about-title {
+  color: #293a52;
+  font-size: clamp(40px, 6vw, 68px);
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.about-winter-page #snow-rush-link-title {
+  font-size: clamp(34px, 5vw, 54px);
+}
+
+.about-winter-page .about-title span,
+.about-winter-page .campaign__title span {
+  color: #947bb6;
+}
+
+.about-winter-page .personal-intro .eyebrow {
+  color: #61758b;
+}
+
+.about-winter-page .eyebrow__dot {
+  background: #c7839f;
+  box-shadow: 0 0 14px rgb(199 131 159 / 42%);
+}
+
+.about-winter-page .about-lead {
+  max-width: 720px;
+  color: #51647b;
+  font-size: clamp(16px, 1.8vw, 19px);
+}
+
+.about-winter-page .button--primary {
+  margin-top: 25px;
+  border-color: rgb(132 112 165 / 22%);
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(115deg, #9078b4, #c0829d);
+  box-shadow: 0 9px 22px rgb(127 105 156 / 24%);
+}
+
+.about-winter-page .button--primary:hover {
+  background: linear-gradient(115deg, #8068a8, #b5708e);
+}
+
+.about-winter-page .personal-campaign {
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin-top: 26px;
+  padding: clamp(26px, 4vw, 44px);
+  background:
+    radial-gradient(ellipse at 88% 8%, rgb(255 220 222 / 62%), transparent 42%),
+    linear-gradient(135deg, rgb(248 250 255 / 87%), rgb(237 243 251 / 75%));
+}
+
+.about-winter-page .campaign__title,
+.about-winter-page .section-heading h2 {
+  color: #2d3e56;
+}
+
+.about-winter-page .campaign__description {
+  color: #53677e;
+}
+
+.about-winter-page .campaign__handle {
+  color: #8069a5;
+}
+
+.about-winter-page .campaign__handle:hover {
+  color: #654d8e;
+}
+
+.about-winter-page .campaign__reach {
+  border-color: rgb(107 127 151 / 24%);
+}
+
+.about-winter-page .campaign__number {
+  color: #876eaa;
+}
+
+.about-winter-page .campaign__label,
+.about-winter-page .campaign__gallery figcaption {
+  color: #61748a;
+}
+
+.about-winter-page .campaign__gallery {
+  border-color: rgb(107 127 151 / 23%);
+}
+
+.about-winter-page .campaign__gallery a,
+.about-winter-page .mun-card__gallery img {
+  border-color: rgb(255 255 255 / 90%);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgb(43 59 81 / 12%);
+}
+
+.about-winter-page .campaign__gallery img {
+  border-radius: 12px;
+}
+
+.about-winter-page .personal-experiences,
+.about-winter-page .mun-record {
+  margin-top: clamp(42px, 6vw, 66px);
+}
+
+.about-winter-page .personal-experiences {
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.about-winter-page .section-heading .eyebrow,
+.about-winter-page .personal-card .eyebrow {
+  color: #806d9d;
+}
+
+.about-winter-page .section-heading h2 {
+  font-size: clamp(27px, 4vw, 39px);
+}
+
+.about-winter-page .personal-card {
+  border-color: rgb(255 255 255 / 82%);
+  border-radius: 18px;
+  color: #3a4b61;
+  background: linear-gradient(145deg, rgb(252 253 255 / 88%), rgb(237 244 250 / 77%));
+  box-shadow: 0 12px 32px rgb(55 69 92 / 10%), inset 0 1px 0 rgb(255 255 255 / 80%);
+}
+
+.about-winter-page .personal-card h3,
+.about-winter-page .personal-card .german-card__title {
+  color: #2e4058;
+}
+
+.about-winter-page .personal-card > p:last-child,
+.about-winter-page .sculpture-card__copy > p:last-child {
+  color: #53677d;
+}
+
+.about-winter-page .personal-card--math,
+.about-winter-page .personal-card--award,
+.about-winter-page .personal-card--mun,
+.about-winter-page .personal-card--bot,
+.about-winter-page .german-card,
+.about-winter-page .sculpture-card {
+  background: linear-gradient(145deg, rgb(251 252 255 / 89%), rgb(235 244 250 / 78%));
+}
+
+.about-winter-page .mun-card__gallery img {
+  background: #e6edf4;
+}
+
+.about-winter-page .german-card__record,
+.about-winter-page .german-card__extra,
+.about-winter-page .german-card__translation {
+  color: #576b81;
+}
+
+.about-winter-page .german-card__proof {
+  border-color: rgb(255 255 255 / 90%);
+  border-radius: 12px;
+  background: #e9eef3;
+}
+
+.about-winter-page .german-card__phrase {
+  color: #435b72;
+}
+
+.about-winter-page .sculpture-card__gallery img {
+  border-color: rgb(255 255 255 / 90%);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgb(43 59 81 / 10%);
+}
+
+.about-winter-page .sculpture-card__gallery figcaption {
+  color: #61748a;
+}
+
+.about-winter-page .mun-record {
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.about-winter-page .mun-record__subheading {
+  color: #40536a;
+}
+
+.about-winter-page .mun-leadership li,
+.about-winter-page .mun-conference-list li {
+  border-color: rgb(255 255 255 / 78%);
+  border-radius: 14px;
+  background: rgb(247 250 253 / 78%);
+}
+
+.about-winter-page .mun-leadership h4,
+.about-winter-page .mun-conference-list h4 {
+  color: #34475f;
+}
+
+.about-winter-page .mun-leadership p,
+.about-winter-page .mun-conference-list li > p {
+  color: #5b6e84;
+}
+
+.about-winter-page .mun-record__details {
+  border-color: rgb(255 255 255 / 78%);
+  border-radius: 14px;
+  background: rgb(248 251 254 / 76%);
+}
+
+.about-winter-page .mun-record__details > summary {
+  color: #79649e;
+}
+
+.about-winter-page .mun-conference-list li {
+  background: rgb(255 255 255 / 55%);
+}
+
+.about-winter-page .mun-conference-list li > p span {
+  color: #77869a;
+}
+
+.about-winter-page .mun-conference-list li > .mun-conference-list__award {
+  border-color: rgb(147 121 179 / 31%);
+  color: #705b92;
+  background: rgb(239 232 248 / 60%);
+}
+
+.about-winter-page .alpine-passport {
+  display: grid;
+  grid-template-columns: minmax(270px, .76fr) minmax(0, 1.5fr);
+  overflow: hidden;
+  margin-top: 26px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 84%);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgb(251 253 255 / 94%), rgb(235 243 250 / 91%));
+  box-shadow: 0 24px 64px rgb(42 56 78 / 18%), inset 0 0 0 5px rgb(255 255 255 / 32%);
+}
+
+.about-winter-page .passport__cover {
+  position: relative;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: hidden;
+  padding: clamp(24px, 3.2vw, 38px);
+  color: #f4f1f8;
+  background:
+    radial-gradient(ellipse at 82% 10%, rgb(227 179 196 / 30%), transparent 34%),
+    radial-gradient(ellipse at 12% 100%, rgb(145 183 204 / 24%), transparent 45%),
+    linear-gradient(145deg, #303a58, #536682 57%, #71889b);
+}
+
+.about-winter-page .passport__cover::before,
+.about-winter-page .passport__cover::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+.about-winter-page .passport__cover::before {
+  inset: 9px;
+  border: 1px solid rgb(242 239 248 / 35%);
+  border-radius: 15px;
+}
+
+.about-winter-page .passport__cover::after {
+  right: -44px;
+  bottom: -71px;
+  width: 250px;
+  height: 190px;
+  opacity: .48;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 210'%3E%3Cg fill='%23e4eff5' opacity='.67'%3E%3Cpath d='m65 210 52-103 52 103zm11-52h82l-41-82zm90 52 37-75 38 75zm8-42h59l-30-58z'/%3E%3C/g%3E%3Cpath d='M111 210v-28h14v28m77 0v-24h12v24' fill='%23b5c9d6' opacity='.8'/%3E%3Cg fill='%23fff' opacity='.8'%3E%3Ccircle cx='45' cy='58' r='2'/%3E%3Ccircle cx='223' cy='43' r='2'/%3E%3Ccircle cx='183' cy='86' r='1.5'/%3E%3Ccircle cx='84' cy='29' r='1.5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.about-winter-page .passport__identity {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.about-winter-page .passport__portrait {
+  flex: 0 0 88px;
+  width: 88px;
+  height: 112px;
+  object-fit: cover;
+  object-position: center 22%;
+  border: 3px solid rgb(255 255 255 / 82%);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(12 22 40 / 26%);
+  transform: rotate(-2deg);
+}
+
+.about-winter-page .passport__nameplate {
+  min-width: 0;
+}
+
+.about-winter-page .passport__eyebrow {
+  margin: 0;
+  color: #8b759e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.5;
+}
+
+.about-winter-page .passport__cover .passport__eyebrow {
+  color: #e6d6e5;
+}
+
+.about-winter-page .passport__nameplate h2 {
+  margin: 9px 0 0;
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 600;
+  letter-spacing: -.05em;
+  line-height: 1.13;
+}
+
+.about-winter-page .passport__affiliation {
+  margin: 8px 0 0;
+  color: #d7e3ed;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.about-winter-page .passport__seal {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  color: #e5dfec;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .17em;
+  line-height: 1.55;
+}
+
+.about-winter-page .passport__seal-mark {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgb(237 222 232 / 68%);
+  border-radius: 50%;
+  color: #f0d7dc;
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  box-shadow: 0 0 0 4px rgb(237 222 232 / 10%), inset 0 0 0 3px rgb(237 222 232 / 12%);
+}
+
+.about-winter-page .passport__serial {
+  position: relative;
+  z-index: 1;
+  color: rgb(235 232 241 / 75%);
+  font-size: 9px;
+  letter-spacing: .18em;
+}
+
+.about-winter-page .passport__inside {
+  min-width: 0;
+  padding: clamp(24px, 3.2vw, 38px);
+}
+
+.about-winter-page .passport__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.about-winter-page .passport__heading h3 {
+  margin: 7px 0 0;
+  color: #34445a;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(18px, 2vw, 24px);
+  letter-spacing: -.04em;
+  line-height: 1.25;
+}
+
+.about-winter-page .passport__heading p:not(.passport__eyebrow) {
+  margin: 7px 0 0;
+  color: #64778c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.about-winter-page .passport__progress-copy {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 3px;
+  justify-items: end;
+  color: #718198;
+  font-size: 9px;
+}
+
+.about-winter-page .passport__progress-copy strong {
+  color: #836aa4;
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-winter-page .passport__progress-track {
+  height: 6px;
+  overflow: hidden;
+  margin-top: 17px;
+  border-radius: 999px;
+  background: rgb(111 131 155 / 16%);
+  box-shadow: inset 0 1px 2px rgb(47 63 84 / 9%);
+}
+
+.about-winter-page .passport__progress-track > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #819abb, #aa8ab9 62%, #d395a9);
+  box-shadow: 0 0 12px rgb(172 138 185 / 45%);
+  transition: width 550ms cubic-bezier(.2, .75, .25, 1);
+}
+
+.about-winter-page .passport__status {
+  min-height: 18px;
+  margin: 8px 0 12px;
+  color: #7a8799;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.about-winter-page .passport-stamps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-winter-page .passport-stamps li {
+  min-width: 0;
+}
+
+.about-winter-page .passport-stamp {
+  position: relative;
+  display: grid;
+  min-height: 118px;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  overflow: hidden;
+  padding: 10px 6px 9px;
+  border: 1px dashed rgb(113 131 155 / 31%);
+  border-radius: 13px;
+  color: #6a7b90;
+  background: linear-gradient(145deg, rgb(255 255 255 / 66%), rgb(239 245 250 / 50%));
+  text-align: center;
+  transition: border-color 220ms ease, background 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.about-winter-page .passport-stamp:hover,
+.about-winter-page .passport-stamp:focus-visible {
+  border-color: rgb(139 116 171 / 62%);
+  outline: none;
+  background: #fff;
+  box-shadow: 0 5px 16px rgb(62 76 98 / 9%);
+  transform: translateY(-2px);
+}
+
+.about-winter-page .passport-stamp__seal {
+  display: grid;
+  width: 47px;
+  height: 47px;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  color: #8391a2;
+  opacity: .55;
+  transform: rotate(-10deg);
+  transition: opacity 240ms ease, transform 450ms cubic-bezier(.2, 1.5, .4, 1), filter 220ms ease;
+}
+
+.about-winter-page .passport-stamp__seal::before {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border: 1px solid currentColor;
+  border-radius: inherit;
+  content: "";
+}
+
+.about-winter-page .passport-stamp__seal > span {
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -.08em;
+}
+
+.about-winter-page .passport-stamp--diplomacy .passport-stamp__seal > span,
+.about-winter-page .passport-stamp--languages .passport-stamp__seal > span {
+  font-size: 10px;
+  letter-spacing: .04em;
+}
+
+.about-winter-page .passport-stamp--leadership .passport-stamp__seal > span,
+.about-winter-page .passport-stamp--creativity .passport-stamp__seal > span {
+  font-size: 19px;
+}
+
+.about-winter-page .passport-stamp__name {
+  color: #42546b;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.about-winter-page .passport-stamp__state {
+  color: #8793a2;
+  font-size: 8px;
+  line-height: 1.3;
+}
+
+.about-winter-page .passport-stamp.is-collected {
+  border-style: solid;
+  border-color: rgb(133 113 165 / 40%);
+  background: linear-gradient(145deg, rgb(251 247 255 / 92%), rgb(236 242 250 / 86%));
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 70%), 0 4px 13px rgb(72 73 108 / 8%);
+}
+
+.about-winter-page .passport-stamp.is-collected .passport-stamp__seal {
+  opacity: 1;
+  filter: drop-shadow(0 2px 3px rgb(74 74 105 / 15%));
+  transform: rotate(-10deg) scale(1.04);
+}
+
+.about-winter-page .passport-stamp.is-collected .passport-stamp__state {
+  color: #806b9f;
+  font-weight: 700;
+}
+
+.about-winter-page .passport-stamp.is-stamping .passport-stamp__seal {
+  animation: passport-stamp-hit 580ms cubic-bezier(.16, .86, .32, 1.4);
+}
+
+.about-winter-page .passport-stamp--code.is-collected .passport-stamp__seal { color: #687fa2; }
+.about-winter-page .passport-stamp--diplomacy.is-collected .passport-stamp__seal { color: #8b718f; }
+.about-winter-page .passport-stamp--leadership.is-collected .passport-stamp__seal { color: #aa7a84; }
+.about-winter-page .passport-stamp--languages.is-collected .passport-stamp__seal { color: #6f8e93; }
+.about-winter-page .passport-stamp--creativity.is-collected .passport-stamp__seal { color: #9c7d66; }
+.about-winter-page .passport-stamp--robotics.is-collected .passport-stamp__seal { color: #657f87; }
+
+.about-winter-page .passport-certificate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  overflow: hidden;
+  margin-top: 14px;
+  padding: 17px 18px;
+  border: 1px solid rgb(198 163 186 / 56%);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 85% 20%, rgb(255 255 255 / 94%) 0 1px, transparent 2px),
+    radial-gradient(circle at 92% 70%, rgb(255 255 255 / 82%) 0 1px, transparent 2px),
+    linear-gradient(120deg, rgb(249 242 251 / 95%), rgb(232 242 250 / 95%));
+  box-shadow: 0 9px 26px rgb(104 86 130 / 12%), inset 0 1px 0 #fff;
+  animation: passport-certificate-arrive 800ms cubic-bezier(.2, .9, .25, 1.25) both;
+}
+
+.about-winter-page .passport-certificate[hidden] {
+  display: none;
+}
+
+.about-winter-page .passport-certificate h3 {
+  margin: 4px 0 0;
+  color: #3e4c64;
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  letter-spacing: -.035em;
+}
+
+.about-winter-page .passport-certificate p:last-child {
+  margin: 5px 0 0;
+  color: #607087;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.about-winter-page .passport-certificate__crystal,
+.about-winter-page .passport-certificate__mountain {
+  flex: 0 0 auto;
+  color: #9c83b6;
+  text-shadow: 0 0 12px rgb(151 125 181 / 55%);
+}
+
+.about-winter-page .passport-certificate__crystal {
+  font-size: 31px;
+  animation: passport-crystal-glint 2.4s ease-in-out infinite;
+}
+
+.about-winter-page .passport-certificate__mountain {
+  margin-left: auto;
+  font-size: 24px;
+}
+
+.about-winter-page .passport-award {
+  position: fixed;
+  width: min(520px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(760px, calc(100% - 32px));
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 88%);
+  border-radius: 24px;
+  color: #34445a;
+  background: linear-gradient(145deg, #fcfdff, #eef4fa);
+  box-shadow: 0 28px 90px rgb(30 41 61 / 32%), inset 0 0 0 5px rgb(255 255 255 / 45%);
+}
+
+.about-winter-page .passport-award[open] {
+  animation: passport-certificate-arrive 650ms cubic-bezier(.2, .9, .25, 1.2) both;
+}
+
+.about-winter-page .passport-award::backdrop {
+  background: rgb(26 39 61 / 53%);
+  backdrop-filter: blur(7px);
+}
+
+.about-winter-page .passport-award__snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 92%) 0 1.2px, transparent 2px),
+    radial-gradient(circle, rgb(255 255 255 / 68%) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgb(175 199 226 / 76%) 0 1.4px, transparent 2px);
+  background-size: 93px 112px, 61px 73px, 137px 149px;
+  animation: passport-award-snow 12s linear infinite;
+}
+
+.about-winter-page .passport-award__close {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgb(113 131 155 / 25%);
+  border-radius: 50%;
+  color: #5a6c83;
+  background: rgb(255 255 255 / 76%);
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.about-winter-page .passport-award__close:hover,
+.about-winter-page .passport-award__close:focus-visible {
+  outline: 2px solid #977bb3;
+  outline-offset: 2px;
+}
+
+.about-winter-page .passport-award__content {
+  position: relative;
+  z-index: 1;
+  padding: clamp(34px, 8vw, 56px);
+  text-align: center;
+}
+
+.about-winter-page .passport-award__crest {
+  display: grid;
+  width: 74px;
+  height: 74px;
+  place-items: center;
+  margin: 23px auto 16px;
+  border: 1px solid rgb(149 126 176 / 58%);
+  border-radius: 50%;
+  color: #987eae;
+  background: radial-gradient(circle, rgb(255 255 255 / 95%), rgb(232 238 249 / 74%));
+  box-shadow: 0 0 0 6px rgb(255 255 255 / 68%), 0 0 30px rgb(180 166 211 / 46%);
+  font-size: 33px;
+  animation: passport-crystal-glint 2.2s ease-in-out infinite;
+}
+
+.about-winter-page .passport-award__kicker {
+  margin: 0;
+  color: #a17d9a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.about-winter-page .passport-award__content h2 {
+  margin: 8px 0 0;
+  color: #34445a;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(30px, 8vw, 44px);
+  letter-spacing: -.055em;
+}
+
+.about-winter-page .passport-award__message {
+  max-width: 360px;
+  margin: 17px auto 0;
+  color: #5c6e84;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.about-winter-page .passport-award__message strong {
+  color: #705c8c;
+}
+
+.about-winter-page .passport-award__signature {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 29px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(111 131 155 / 20%);
+  color: #78879a;
+  font-size: 9px;
+}
+
+.about-winter-page .personal-card--robotics {
+  display: grid;
+  grid-template-columns: minmax(100px, .7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.about-winter-page .robotics-card__image {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 88%);
+  border-radius: 13px;
+  box-shadow: 0 8px 20px rgb(43 59 81 / 12%);
+}
+
+.about-winter-page .robotics-card__image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.about-winter-page .personal-card--robotics > div > p:last-of-type {
+  margin: 10px 0 0;
+  color: #53677d;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.about-winter-page .robotics-card__link {
+  display: inline-flex;
+  gap: 7px;
+  margin-top: 12px;
+  color: #8069a5;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.about-winter-page .robotics-card__link:hover {
+  color: #654d8e;
+}
+
+@keyframes passport-stamp-hit {
+  0% { opacity: .38; transform: rotate(-10deg) scale(1.65); }
+  58% { opacity: 1; transform: rotate(-10deg) scale(.91); }
+  78% { transform: rotate(-10deg) scale(1.1); }
+  100% { opacity: 1; transform: rotate(-10deg) scale(1.04); }
+}
+
+@keyframes passport-certificate-arrive {
+  0% { opacity: 0; transform: translateY(18px) scale(.94); }
+  70% { opacity: 1; transform: translateY(-3px) scale(1.015); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes passport-crystal-glint {
+  0%, 100% { opacity: .78; filter: drop-shadow(0 0 1px rgb(160 135 191 / 30%)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 9px rgb(159 133 190 / 75%)); }
+}
+
+@keyframes passport-award-snow {
+  from { background-position: 0 -120px, 20px -80px, 70px -170px; }
+  to { background-position: 40px 700px, -20px 620px, 90px 760px; }
+}
+
+.about-winter-page .site-footer {
+  border-color: rgb(255 255 255 / 62%);
+  color: #52657b;
+}
+
+.about-winter-page .site-footer span span {
+  color: #9c789e;
+}
+
+@keyframes about-winter-parallax {
+  0% {
+    transform: scale(1.025) translate3d(-0.2%, 0, 0);
+    background-position: center, center, bottom left, bottom 1vh left 380px, center, 49% 54%;
+  }
+  100% {
+    transform: scale(1.06) translate3d(0.2%, -0.25%, 0);
+    background-position: center, center, bottom left -90px, bottom 1vh left 470px, center, 52% 56%;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-winter-page .about-page--personal {
+    width: min(100% - 48px, 760px);
+  }
+
+  .about-winter-page .about-page--personal::before {
+    background-size:
+      100% 100%,
+      100% 100%,
+      900px 30vh,
+      740px 23vh,
+      100% 100%,
+      auto max(100vh, 850px);
+    background-position:
+      center,
+      center,
+      bottom left,
+      bottom 1vh left 270px,
+      center,
+      48% 54%;
+  }
+
+  .about-winter-page .alpine-passport {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
+  }
+
+  .about-winter-page .passport__identity {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .about-winter-page .passport__portrait {
+    width: 76px;
+    height: 96px;
+  }
+}
+
+@media (max-width: 620px) {
+  .about-winter-page .about-page--personal {
+    width: calc(100% - 32px);
+    padding-block: 34px 52px;
+  }
+
+  .about-winter-page .about-page--personal::before {
+    inset: -1vh -8vw;
+    background-size:
+      100% 100%,
+      100% 100%,
+      660px 23vh,
+      540px 18vh,
+      100% 100%,
+      auto max(100vh, 780px);
+    background-position:
+      center,
+      center,
+      bottom left -100px,
+      bottom 1vh left 100px,
+      center,
+      41% 52%;
+  }
+
+  .about-winter-page .site-header {
+    min-height: 74px;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .about-winter-page .personal-intro {
+    padding: 27px 22px;
+    border-radius: 18px;
+  }
+
+  .about-winter-page .personal-intro + .personal-intro,
+  .about-winter-page .personal-campaign {
+    margin-top: 18px;
+  }
+
+  .about-winter-page .personal-intro .about-title {
+    font-size: clamp(35px, 10vw, 48px);
+  }
+
+  .about-winter-page #snow-rush-link-title {
+    font-size: clamp(30px, 8.5vw, 42px);
+  }
+
+  .about-winter-page .about-lead {
+    margin-top: 17px;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .about-winter-page .personal-experiences,
+  .about-winter-page .mun-record {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+
+  .about-winter-page .personal-grid,
+  .about-winter-page .mun-leadership,
+  .about-winter-page .mun-conference-list,
+  .about-winter-page .mun-card__gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .about-winter-page .personal-card--mun,
+  .about-winter-page .sculpture-card {
+    grid-column: auto;
+  }
+
+  .about-winter-page .sculpture-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .about-winter-page .sculpture-card__gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .about-winter-page .sculpture-card__gallery img {
+    height: auto;
+    max-height: 220px;
+    aspect-ratio: 0.78;
+  }
+
+  .about-winter-page .personal-campaign {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .about-winter-page .campaign__reach {
+    justify-items: start;
+    min-width: 0;
+    padding: 18px 0 0;
+    border-top: 1px solid rgb(107 127 151 / 24%);
+    border-left: 0;
+  }
+
+  .about-winter-page .campaign__label {
+    text-align: left;
+  }
+
+  .about-winter-page .campaign__gallery {
+    gap: 8px;
+  }
+
+  .about-winter-page .campaign__gallery img {
+    height: clamp(120px, 36vw, 190px);
+  }
+
+  .about-winter-page .campaign__gallery figcaption {
+    font-size: 9px;
+  }
+
+  .about-winter-page .mun-card__gallery img {
+    height: auto;
+    max-height: 290px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .about-winter-page .alpine-passport {
+    grid-template-columns: 1fr;
+    margin-top: 18px;
+    border-radius: 20px;
+  }
+
+  .about-winter-page .passport__cover {
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    padding: 25px 24px;
+  }
+
+  .about-winter-page .passport__identity {
+    align-items: center;
+    flex-direction: row;
+    gap: 13px;
+  }
+
+  .about-winter-page .passport__portrait {
+    flex-basis: 68px;
+    width: 68px;
+    height: 87px;
+  }
+
+  .about-winter-page .passport__nameplate h2 {
+    font-size: clamp(19px, 5vw, 24px);
+  }
+
+  .about-winter-page .passport__seal {
+    display: none;
+  }
+
+  .about-winter-page .passport__serial {
+    position: absolute;
+    right: 24px;
+    bottom: 14px;
+    font-size: 8px;
+  }
+
+  .about-winter-page .passport__inside {
+    padding: 23px 20px;
+  }
+
+  .about-winter-page .passport__heading {
+    align-items: flex-start;
+  }
+
+  .about-winter-page .passport__heading p:not(.passport__eyebrow) {
+    max-width: 230px;
+  }
+
+  .about-winter-page .passport-stamps {
+    gap: 7px;
+  }
+
+  .about-winter-page .passport-stamp {
+    min-height: 106px;
+    padding-inline: 3px;
+  }
+
+  .about-winter-page .passport-stamp__name {
+    font-size: 9px;
+  }
+
+  .about-winter-page .passport-stamp__seal {
+    width: 41px;
+    height: 41px;
+  }
+
+  .about-winter-page .passport-stamp__seal::before {
+    width: 33px;
+    height: 33px;
+  }
+
+  .about-winter-page .passport-certificate {
+    gap: 10px;
+    padding: 14px 12px;
+  }
+
+  .about-winter-page .passport-certificate__mountain {
+    display: none;
+  }
+
+  .about-winter-page .personal-card--robotics {
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .about-winter-page .passport-award__signature {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .about-winter-page .site-header,
+  .about-winter-page .site-footer {
+    width: calc(100% - 24px);
+  }
+
+  .about-winter-page .wordmark {
+    gap: 6px;
+    font-size: 9px;
+  }
+
+  .about-winter-page .site-nav {
+    gap: 10px;
+    font-size: 10px;
+  }
+
+  .about-winter-page .campaign__gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .about-winter-page .campaign__gallery img {
+    height: 230px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-winter-page .about-page--personal::before {
+    animation: none;
+    transform: none;
+  }
+
+  .about-winter-page .passport__progress-track > span,
+  .about-winter-page .passport-stamp,
+  .about-winter-page .passport-stamp__seal {
+    transition: none;
+  }
+
+  .about-winter-page .passport-stamp.is-stamping .passport-stamp__seal,
+  .about-winter-page .passport-certificate,
+  .about-winter-page .passport-certificate__crystal,
+  .about-winter-page .passport-award[open],
+  .about-winter-page .passport-award__snow,
+  .about-winter-page .passport-award__crest {
+    animation: none;
+  }
+}

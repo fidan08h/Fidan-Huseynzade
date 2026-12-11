@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dce8f2">
+  <title>Home | SITE1101 Portfolio</title>
+  <link rel="preload" as="image" href="assets/img/alpine-twilight.webp">
+  <link rel="preload" as="image" href="assets/img/alpine-skier.webp">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/navigation-winter.css">
+  <noscript>
+    <style>
+      .scene.is-intro-pending .hero__identity,
+      .scene.is-intro-pending .hero__details {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+    </style>
+  </noscript>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="SITE1101 Portfolio home">
+      <span class="wordmark__mark" aria-hidden="true">S</span>
+      <span>SITE1101 <span class="wordmark__light">PORTFOLIO</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a class="site-nav__play" href="play.html"><span class="site-nav__play-icon" aria-hidden="true">▶</span><span>Play Snow Rush</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="scene is-intro-pending" data-intro-scene>
+        <div class="hero__copy">
+          <div class="hero__identity">
+            <div class="portrait">
+              <img class="portrait__image" src="assets/img/profile.jpg" alt="Portrait of Fidan Huseynzade">
+            </div>
+            <div class="intro__text">
+              <p class="hero__eyebrow">Computer Science · ADA University</p>
+              <h1 id="hero-title">Fidan Huseynzade</h1>
+            </div>
+          </div>
+          <div class="hero__details">
+            <p class="hero__intro">I started coding in sixth grade. Now I build projects at ADA University, debate at Model UN, and make things on the web and with clay.</p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="about.html">Explore my achievements <span aria-hidden="true">→</span></a>
+              <a class="button button--secondary" href="projects.html">See my projects <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="skier-motion" aria-hidden="true">
+          <img class="skier" src="assets/img/alpine-skier.webp" alt="" fetchpriority="high" decoding="async">
+        </div>
+        <button class="replay-button" type="button" data-replay>
+          <span class="replay-button__icon" aria-hidden="true">↻</span>
+          Replay intro
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Fidan Huseynzade</span>
+    <span>Made for SITE1101 <span aria-hidden="true">✦</span></span>
+  </footer>
+</body>
+</html>
