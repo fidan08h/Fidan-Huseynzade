@@ -48,6 +48,13 @@
     }
   }
 
+  function refreshProgress() {
+    const previousCount = collected.size;
+    readProgress();
+    collected.forEach((stampName) => updateStamp(stampName));
+    updateProgress({ completedNow: previousCount < totalStamps && collected.size === totalStamps });
+  }
+
   function saveProgress() {
     if (!canPersist) return false;
 
@@ -150,6 +157,11 @@
 
   award?.addEventListener("click", (event) => {
     if (event.target === award && award instanceof HTMLDialogElement) award.close();
+  });
+
+  window.addEventListener("pageshow", refreshProgress);
+  window.addEventListener("storage", (event) => {
+    if (event.key === storageKey) refreshProgress();
   });
 
 })();

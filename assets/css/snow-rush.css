@@ -348,6 +348,362 @@
   opacity: .4;
 }
 
+.snow-rush__mode-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 21px;
+}
+
+.snow-rush__mode-picker button {
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid rgb(202 228 255 / 27%);
+  border-radius: 999px;
+  background: rgb(23 45 70 / 65%);
+  color: #d3deec;
+  cursor: pointer;
+  font: 700 10px "DM Sans", sans-serif;
+}
+
+.snow-rush__mode-picker button[aria-pressed="true"] {
+  border-color: rgb(125 232 244 / 72%);
+  color: #a4f5ff;
+  background: rgb(58 116 145 / 35%);
+  box-shadow: inset 0 0 18px rgb(125 232 244 / 8%);
+}
+
+.snow-rush__mode-picker button:hover {
+  border-color: var(--rush-cyan);
+}
+
+.snow-rush__mode-picker button:focus-visible,
+.snow-story button:focus-visible,
+.story-resume a:focus-visible {
+  outline: 2px solid #9af4ff;
+  outline-offset: 3px;
+}
+
+.story-resume {
+  max-height: min(45vh, 500px);
+  margin-top: 21px;
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid rgb(185 225 246 / 28%);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgb(225 242 252 / 11%), rgb(174 206 232 / 5%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 13%);
+  scrollbar-color: #75b8d2 rgb(16 34 55 / 55%);
+}
+
+.story-resume[hidden] {
+  display: none;
+}
+
+.story-resume__heading .snow-rush__eyebrow {
+  margin-bottom: 8px;
+  color: #aad9ec;
+  font-size: 8px;
+}
+
+.story-resume__heading h3 {
+  margin: 0;
+  color: #f3fbff;
+  font: 800 clamp(21px, 2.5vw, 29px)/1.12 "Manrope", sans-serif;
+  letter-spacing: -.045em;
+}
+
+.story-resume__heading > p:last-child {
+  margin: 7px 0 14px;
+  color: #c4d2e2;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.story-resume__achievements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.story-resume__achievement {
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid rgb(190 223 239 / 17%);
+  border-radius: 7px;
+  background: rgb(6 19 34 / 35%);
+}
+
+.story-resume__achievement h4,
+.story-resume__projects h4 {
+  margin: 0 0 5px;
+  color: #e7f6ff;
+  font: 700 11px/1.35 "Manrope", sans-serif;
+}
+
+.story-resume__achievement p {
+  margin: 0 0 9px;
+  color: #adbed1;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.story-resume__achievement a,
+.story-resume__projects a,
+.story-resume__about-link {
+  display: inline-block;
+  margin: 3px 8px 0 0;
+  color: #9cebf5;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration-color: rgb(156 235 245 / 40%);
+  text-underline-offset: 3px;
+}
+
+.story-resume__achievement a:hover,
+.story-resume__projects a:hover,
+.story-resume__about-link:hover {
+  color: #fff;
+}
+
+.story-resume__projects {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(190 223 239 / 17%);
+}
+
+.story-resume__projects h4 {
+  margin-bottom: 4px;
+}
+
+.story-resume__about-link {
+  margin-top: 14px;
+  color: #d6c6ff;
+}
+
+.snow-story {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.snow-story[hidden] {
+  display: none;
+}
+
+.snow-story__passport-wrap {
+  position: absolute;
+  top: 200px;
+  right: clamp(18px, 3vw, 46px);
+  pointer-events: auto;
+}
+
+.snow-story__passport-toggle {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid rgb(226 245 255 / 38%);
+  border-radius: 999px;
+  background: rgb(7 20 36 / 75%);
+  color: #edf9ff;
+  cursor: pointer;
+  font: 700 10px "DM Sans", sans-serif;
+  backdrop-filter: blur(9px);
+}
+
+.snow-story__passport-toggle > span {
+  color: #ffe2a0;
+}
+
+.snow-story__passport-toggle b {
+  color: #a8eef8;
+  font-size: 9px;
+}
+
+.snow-story__passport {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  width: min(310px, calc(100vw - 32px));
+  padding: 17px;
+  border: 1px solid rgb(213 237 250 / 42%);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgb(20 43 67 / 96%), rgb(12 27 47 / 96%));
+  box-shadow: 0 18px 48px rgb(0 8 20 / 45%), inset 0 1px 0 rgb(255 255 255 / 12%);
+  color: #eef9ff;
+  backdrop-filter: blur(16px);
+}
+
+.snow-story__passport[hidden] {
+  display: none;
+}
+
+.snow-story__eyebrow {
+  margin: 0 0 6px;
+  color: #a6e7f2;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.snow-story__passport h2 {
+  margin: 0 0 12px;
+  font: 800 17px/1.2 "Manrope", sans-serif;
+}
+
+.snow-story__progress {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgb(225 242 255 / 14%);
+}
+
+.snow-story__progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #83deeb, #d7c1ff);
+  transition: width 350ms ease;
+}
+
+.snow-story__passport ol {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.snow-story__passport li {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border: 1px solid rgb(225 242 255 / 10%);
+  border-radius: 5px;
+  color: #9fb0c4;
+  font-size: 10px;
+}
+
+.snow-story__passport li.is-earned {
+  border-color: rgb(255 218 151 / 32%);
+  color: #fff0c8;
+  background: rgb(255 218 151 / 6%);
+}
+
+.snow-story__stamp-seal {
+  color: #71859b;
+  font-size: 15px;
+}
+
+.snow-story__passport li.is-earned .snow-story__stamp-seal {
+  color: #ffdc91;
+  text-shadow: 0 0 12px rgb(255 220 145 / 65%);
+}
+
+.snow-story__stamp-status {
+  color: #8498ae;
+  font-size: 8px;
+}
+
+.snow-story__passport li.is-earned .snow-story__stamp-status {
+  color: #b6edda;
+}
+
+.snow-story__passport-about {
+  color: #aaeaf4;
+  font-size: 9px;
+  font-weight: 700;
+  text-decoration-color: rgb(170 234 244 / 40%);
+  text-underline-offset: 3px;
+}
+
+.snow-story__card {
+  position: absolute;
+  bottom: 86px;
+  left: clamp(18px, 3vw, 46px);
+  width: min(370px, calc(100vw - 36px));
+  padding: 18px 20px;
+  overflow: hidden;
+  border: 1px solid rgb(234 247 255 / 55%);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgb(244 250 255 / 94%), rgb(216 237 248 / 92%));
+  box-shadow: 0 15px 40px rgb(8 28 48 / 25%), inset 0 1px 0 #fff;
+  color: #243b55;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px) scale(.98);
+  transition: opacity 350ms ease, transform 450ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.snow-story__card[hidden] {
+  display: none;
+}
+
+.snow-story__card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.snow-story__card::after {
+  position: absolute;
+  right: -24px;
+  bottom: -34px;
+  width: 112px;
+  height: 112px;
+  border: 1px solid rgb(109 164 195 / 19%);
+  border-radius: 50%;
+  content: "";
+}
+
+.snow-story__card-crystal {
+  position: absolute;
+  top: 11px;
+  right: 15px;
+  color: #82b8ce;
+  font-size: 20px;
+  text-shadow: 0 0 12px rgb(109 194 218 / 48%);
+}
+
+.snow-story__card .snow-story__eyebrow {
+  max-width: calc(100% - 25px);
+  color: #547e99;
+  line-height: 1.5;
+}
+
+.snow-story__card h2 {
+  margin: 0 0 7px;
+  color: #213852;
+  font: 800 19px/1.15 "Manrope", sans-serif;
+  letter-spacing: -.035em;
+}
+
+.snow-story__card-copy {
+  margin: 0;
+  color: #526880;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.snow-story__card-stamp {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 8px;
+  border: 1px solid rgb(122 159 174 / 30%);
+  border-radius: 999px;
+  color: #3e6e72;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
 .snow-rush__button {
   display: inline-flex;
   min-height: 46px;
@@ -582,6 +938,7 @@
 .snow-rush__button:focus-visible,
 .snow-rush__control-group button:focus-visible,
 .snow-rush__level-picker button:focus-visible,
+.snow-rush__mode-picker button:focus-visible,
 .snow-rush__touch button:focus-visible {
   outline: 2px solid #9af4ff;
   outline-offset: 3px;
@@ -640,6 +997,28 @@
     padding: 12px;
     border-top: 1px solid rgb(125 232 244 / 12%);
     background: #101b2c;
+  }
+
+  .snow-rush__overlay {
+    overflow-y: auto;
+  }
+
+  .snow-rush__panel {
+    max-height: calc(100svh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .snow-story__passport-wrap {
+    top: 10px;
+    right: 10px;
+  }
+
+  .snow-story__card {
+    bottom: 62px;
+    left: 10px;
+    width: min(340px, calc(100vw - 20px));
+    padding: 14px 16px;
   }
 
   .snow-rush__touch button {
@@ -710,12 +1089,27 @@
   }
 
   .snow-rush__overlay {
+    place-items: start center;
     padding: 10px;
+    overflow-y: auto;
     background: linear-gradient(90deg, rgb(5 15 31 / 87%), rgb(7 20 38 / 64%));
   }
 
   .snow-rush__panel {
+    max-height: none;
+    overflow: visible;
     padding: 16px;
+  }
+
+  .snow-rush__mode-picker {
+    gap: 6px;
+    margin-top: 13px;
+  }
+
+  .snow-rush__mode-picker button {
+    min-height: 32px;
+    padding-inline: 9px;
+    font-size: 9px;
   }
 
   .snow-rush__level-picker {
@@ -731,6 +1125,35 @@
   .snow-rush__instructions {
     max-width: 280px;
     font-size: 8px;
+  }
+
+  .story-resume {
+    max-height: 43vh;
+    margin-top: 14px;
+    padding: 12px;
+  }
+
+  .story-resume__achievements {
+    grid-template-columns: 1fr;
+  }
+
+  .snow-story__card {
+    bottom: 56px;
+    width: min(310px, calc(100vw - 20px));
+    padding: 12px 14px;
+  }
+
+  .snow-story__card h2 {
+    font-size: 16px;
+  }
+
+  .snow-story__card-copy {
+    font-size: 10px;
+  }
+
+  .snow-story__passport {
+    width: min(290px, calc(100vw - 20px));
+    padding: 14px;
   }
 
   .snow-rush__controls {
@@ -972,12 +1395,20 @@
 
   .snow-rush__overlay {
     z-index: 2;
+    overflow-y: auto;
     background: linear-gradient(90deg, rgb(5 15 31 / 55%), rgb(7 20 38 / 15%) 65%, transparent);
   }
 
   .snow-rush__panel {
+    max-height: calc(100svh - 28px);
     margin-left: clamp(30px, 4.5vw, 70px);
+    overflow-y: auto;
     padding-top: 74px;
+    overscroll-behavior: contain;
+  }
+
+  .story-resume {
+    max-height: min(42vh, 390px);
   }
 
   .snow-rush__controls {
