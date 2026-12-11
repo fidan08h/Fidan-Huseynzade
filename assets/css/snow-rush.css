@@ -815,9 +815,36 @@
     padding-inline: clamp(24px, 4vw, 64px);
   }
 
-  .snow-rush-page .site-footer,
   .snow-rush__below {
     display: none;
+  }
+
+  .snow-rush-page .site-footer {
+    position: fixed;
+    z-index: 5;
+    bottom: 0;
+    left: 50%;
+    width: 100%;
+    min-height: 38px;
+    margin: 0;
+    padding: 0 clamp(24px, 4vw, 64px);
+    border-top-color: rgb(156 205 228 / 20%);
+    color: #b7c8db;
+    background: rgb(10 20 34 / 92%);
+    transform: translateX(-50%);
+  }
+
+  .snow-rush-page .site-footer__repository {
+    min-height: 32px;
+    padding-inline: 10px;
+    border-color: rgb(156 205 228 / 24%);
+    color: #b9d8ec;
+  }
+
+  .snow-rush-page .site-footer__repository:hover {
+    border-color: rgb(156 205 228 / 65%);
+    color: #e7f7ff;
+    background: rgb(125 190 222 / 16%);
   }
 
   .snow-rush-page .site-header {
@@ -827,7 +854,7 @@
   .snow-rush {
     position: relative;
     width: 100%;
-    height: calc(100svh - 66px);
+    height: calc(100svh - 104px);
     min-height: 0;
     margin: 0;
     padding: 0;

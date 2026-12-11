@@ -365,9 +365,10 @@ a {
 
 .site-footer {
   min-height: 69px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
   align-items: center;
-  justify-content: space-between;
+  column-gap: clamp(14px, 3vw, 36px);
   border-top: 1px solid var(--line);
   color: #7e8a9b;
   font-size: 11px;
@@ -375,6 +376,53 @@ a {
 
 .site-footer span span {
   color: var(--accent);
+}
+
+.site-footer__repository {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid rgb(169 216 237 / 32%);
+  border-radius: 999px;
+  color: #b7dff2;
+  font-weight: 700;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.site-footer__repository svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.site-footer__repository:hover {
+  border-color: rgb(169 216 237 / 72%);
+  color: #e7f7ff;
+  background: rgb(125 190 222 / 16%);
+  box-shadow: 0 3px 14px rgb(79 138 171 / 22%);
+}
+
+.about-winter-page .site-footer__repository,
+.projects-winter-page .site-footer__repository {
+  border-color: rgb(158 196 218 / 30%);
+  color: #526f91;
+}
+
+.about-winter-page .site-footer__repository:hover,
+.projects-winter-page .site-footer__repository:hover {
+  border-color: rgb(126 185 215 / 65%);
+  color: #294e70;
+  background: rgb(228 242 250 / 65%);
+  box-shadow: 0 3px 14px rgb(79 138 171 / 15%);
+}
+
+.site-footer__repository:focus-visible {
+  outline: 2px solid #6ca9ca;
+  outline-offset: 3px;
 }
 
 .about-page {
@@ -1671,8 +1719,23 @@ a {
   }
 
   .site-footer {
-    min-height: 60px;
+    min-height: 72px;
+    grid-template-columns: 1fr auto;
+    row-gap: 0;
     font-size: 10px;
+  }
+
+  .site-footer__repository {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    gap: 6px;
+    padding-inline: 8px;
+    font-size: 10px;
+  }
+
+  .site-footer__repository svg {
+    width: 16px;
+    height: 16px;
   }
 
   .about-page {
