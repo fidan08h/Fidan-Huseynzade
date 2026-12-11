@@ -1,24 +1,42 @@
-# SITE1101 Portfolio
+# Fidan Huseynzade | Portfolio
 
-A starter portfolio built with HTML, CSS, and JavaScript.
+A responsive personal portfolio for Fidan Huseynzade, a Computer Science student at ADA University. Built with HTML, CSS, and vanilla JavaScript, the site brings together personal achievements, coursework, interactive mini-games, and an alpine winter visual theme.
 
 ## Pages
 
-- `index.html` — Home
-- `about.html` — About
-- `projects.html` — Projects
-- `play.html` — ADA Snow Rush arcade ski game
+- **Home (`index.html`)** — Introduction, portrait, animated skier, and links to the rest of the portfolio.
+- **About (`about.html`)** — Personal achievements, Model United Nations experience, student-campaign photos, language-learning milestones, robotics, and sculpture work. A six-stamp Alpine Achievement Passport unlocks as visitors explore the achievement sections. Includes a responsive snowfall effect and respects reduced-motion preferences.
+- **Projects (`projects.html`)** — Coursework in logic circuits, coding outreach, and EV3 robotics, with project photos and demonstration videos. The page also includes **Robot Pit Crew**, an interactive robot-navigation mini-game controlled with arrow keys or on-screen direction buttons.
+- **Play (`play.html`)** — **ADA Snow Rush**, a downhill skiing game with three selectable courses: Campus Slalom, Library Freestyle, and ADA Avalanche. Steer, jump, perform flips, thread slalom gates, collect tokens, avoid obstacles, and chase per-course scores and medals. Includes touchscreen controls, sound and music controls, pause/restart, and fullscreen options.
 
-The About page has a responsive, three-depth snowfall canvas that respects reduced-motion preferences.
+The shared navigation works across all four pages. Layouts adapt to desktop, tablet, and mobile screens.
 
-## Assets
+## Run locally
 
-- `assets/css/` — stylesheets
-- `assets/js/` — JavaScript
-- `assets/img/` — images, including the ADA ski-resort canvas background
+The site has no build step or package dependencies. From the project directory, start Python's built-in web server:
 
-The ski game uses the existing `assets/img/alpine-skier.webp` portrait and `assets/img/ada-ski-resort.webp` campus backdrop. A smooth, perspective-scaled camera carries the skier from the mountain toward ADA University, with a short arrival glide before the finish screen. All three courses are immediately selectable, with separate best scores and medals saved per level. Alpine slalom gates have planted poles, wind-rippled fabric, snow shadows, and gate-width-checked scoring. An original looping electronic instrumental starts with Play and has a separate music volume control; synthesized wind, carving, jumps, and landings have their own effects volume. Game achievements and personal bests are saved in the browser's local storage.
+```bash
+python3 -m http.server 8000
+```
 
-The resort also has eight decorative skiers and snowboarders in distinct jacket colors, with independent downhill speeds, carving animations, occasional jumps, snow trails, and grounded shadows. They are drawn separately from course objects and do not affect collisions, collectibles, health, or scoring.
+Then open <http://localhost:8000> in a browser. Stop the server with `Ctrl+C`.
 
-The page links are relative so the site can be hosted from a GitHub Pages project repository.
+Alternatively, open the project folder in VS Code and use the Live Server extension to serve `index.html`.
+
+## Project structure
+
+```text
+.
+├── index.html
+├── about.html
+├── projects.html
+├── play.html
+└── assets/
+    ├── css/   # Shared and page-specific styles
+    ├── img/   # Portfolio photos, project images, and game artwork
+    └── js/    # Page interactions, mini-games, and animations
+```
+
+## Browser storage
+
+Robot Pit Crew runs in the browser without an account. ADA Snow Rush saves its personal bests, per-course records and medals, and earned achievements in `localStorage` on the device. Clearing site data removes those saved records.
