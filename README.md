@@ -5,7 +5,7 @@ A responsive personal portfolio for Fidan Huseynzade, a Computer Science student
 ## Pages
 
 - **Home (`index.html`)** — Introduction, portrait, animated skier, and links to the rest of the portfolio.
-- **About (`about.html`)** — Personal achievements, Model United Nations experience, student-campaign photos, language-learning milestones, robotics, and sculpture work. A six-stamp Alpine Achievement Passport unlocks as visitors explore the achievement sections. Includes a responsive snowfall effect and respects reduced-motion preferences.
+- **About (`about.html`)** — Personal achievements, Model United Nations experience, student-campaign photos, language-learning milestones, robotics, and sculpture work. The sculpture section links to Fidan's original 40-page research PDF. A six-stamp Alpine Achievement Passport unlocks as visitors explore the achievement sections. Includes a responsive snowfall effect and respects reduced-motion preferences.
 - **Projects (`projects.html`)** — Coursework in logic circuits, coding outreach, and EV3 robotics, with project photos and demonstration videos. The page also includes **Robot Pit Crew**, an interactive robot-navigation mini-game controlled with arrow keys or on-screen direction buttons.
 - **Play (`play.html`)** — **ADA Snow Rush**, a downhill skiing game with three selectable courses: Campus Slalom, Library Freestyle, and ADA Avalanche. Steer, jump, perform flips, thread slalom gates, collect tokens, avoid obstacles, and chase per-course scores and medals. Includes touchscreen controls, sound and music controls, pause/restart, and fullscreen options.
 
@@ -34,6 +34,7 @@ Alternatively, open the project folder in VS Code and use the Live Server extens
 └── assets/
     ├── css/   # Shared and page-specific styles
     ├── img/   # Portfolio photos, project images, and game artwork
+    ├── docs/  # Supporting research documents
     └── js/    # Page interactions, mini-games, and animations
 ```
 
