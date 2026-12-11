@@ -54,21 +54,18 @@
         <div class="snow-rush__overlay" data-overlay>
           <div class="snow-rush__panel">
             <p class="snow-rush__eyebrow"><span></span> THE NIGHT RUN STARTS HERE</p>
-            <h2 data-overlay-title>Lights out.<br><em>Skis on.</em></h2>
-            <p data-overlay-copy>Find your line through the ADA winter festival. String tricks together, thread the gates, and stay ahead of the storm.</p>
-            <div class="snow-rush__mode-picker" data-story-mode-picker role="group" aria-label="Choose a skiing mode">
-              <button type="button" data-mode-choice="regular" aria-pressed="true">Regular ski</button>
-              <button type="button" data-mode-choice="story" aria-pressed="false">Ski through my story</button>
-            </div>
+            <h2 data-overlay-title>Ski through<br><em>my résumé.</em></h2>
+            <p data-overlay-copy>Eight milestones. One mountain. My story. Pass through the labeled red and blue gates to reveal my passions and achievements.</p>
             <div class="snow-rush__level-picker" data-level-picker aria-label="Choose a run"></div>
-            <button class="snow-rush__button snow-rush__button--primary" data-primary type="button">Start the run <span>→</span></button>
+            <button class="snow-rush__button snow-rush__button--primary" data-primary type="button">Start résumé adventure <span>→</span></button>
             <p class="snow-rush__instructions">A / D or ← / → steer <b>·</b> SPACE jump <b>·</b> Q / E flip <b>·</b> SHIFT boost</p>
             <section class="story-resume" data-story-resume aria-labelledby="story-resume-title" hidden>
               <div class="story-resume__heading">
                 <p class="snow-rush__eyebrow"><span></span> FIDAN HUSEYNZADE · ADA UNIVERSITY</p>
-                <h3 id="story-resume-title">The story behind the skier</h3>
-                <p>Every checkpoint is a chapter. Every chapter is a real part of my journey.</p>
+                <h3 id="story-resume-title">More Than a Computer Science Student</h3>
+                <p>Eight milestones. One mountain. My story.</p>
               </div>
+              <p class="resume-summary" data-resume-summary></p>
               <div class="story-resume__achievements" data-story-resume-achievements></div>
               <div class="story-resume__projects">
                 <h4>Projects to explore</h4>
@@ -85,20 +82,22 @@
         <div class="snow-story" data-story-ui hidden>
           <div class="snow-story__passport-wrap">
             <button class="snow-story__passport-toggle" type="button" data-story-passport-toggle aria-expanded="false" aria-controls="snow-story-passport">
-              <span aria-hidden="true">✦</span> Story passport <b data-story-passport-count>0 / 6</b>
+              <span aria-hidden="true">✦</span> Story passport <b data-story-passport-count>0 / 8</b>
             </button>
+            <p class="story-next-gate"><span>UP NEXT</span> <b data-story-next>PIANO</b></p>
             <section class="snow-story__passport" id="snow-story-passport" data-story-passport hidden aria-label="Story achievement passport">
               <p class="snow-story__eyebrow">YOUR ALPINE PASSPORT</p>
-              <h2>Six chapters to collect</h2>
-              <div class="snow-story__progress" role="progressbar" aria-label="Story passport progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" data-story-passport-progress><span data-story-passport-fill></span></div>
+              <h2>Eight chapters to collect</h2>
+              <div class="snow-story__progress" role="progressbar" aria-label="Story passport progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-story-passport-progress><span data-story-passport-fill></span></div>
               <ol data-story-passport-stamps></ol>
-              <a href="about.html" class="snow-story__passport-about">See the About-page passport <span aria-hidden="true">↗</span></a>
+              <a href="about.html" class="snow-story__passport-about">Explore the original About passport <span aria-hidden="true">↗</span></a>
             </section>
           </div>
           <aside class="snow-story__card" data-story-card aria-live="polite" aria-atomic="true" hidden>
             <span class="snow-story__card-crystal" aria-hidden="true">✧</span>
             <p class="snow-story__eyebrow" data-story-card-kicker></p>
             <h2 data-story-card-title></h2>
+            <img class="snow-story__card-photo" data-story-card-photo hidden alt="">
             <p class="snow-story__card-copy" data-story-card-copy></p>
             <span class="snow-story__card-stamp" data-story-card-stamp></span>
           </aside>

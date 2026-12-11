@@ -12,7 +12,6 @@
     copy: document.querySelector("[data-overlay-copy]"),
     primary: document.querySelector("[data-primary]"),
     picker: document.querySelector("[data-level-picker]"),
-    modePicker: document.querySelector("[data-story-mode-picker]"),
     storyResume: document.querySelector("[data-story-resume]"),
     storyResumeAchievements: document.querySelector("[data-story-resume-achievements]"),
     storyUi: document.querySelector("[data-story-ui]"),
@@ -68,86 +67,20 @@
     ["avalanche-master", "Storm chaser"],
   ];
 
-  const storyPassportKey = "fidan-about-alpine-passport-v1";
-  const storyStampNames = ["programming", "diplomacy", "leadership", "languages", "creativity", "robotics"];
+  // The ski collection is independent of the original six-stamp About passport.
+  const storyPassportKey = "fidan-ski-resume-v2";
   const storyChapters = [
-    {
-      id: "programming",
-      title: "From first lines to AI",
-      kicker: "CHECKPOINT 01 · CURIOSITY",
-      copy: "Fidan started coding in sixth grade and won an AI Olympiad with a Telegram bot that creates images from text prompts.",
-      aboutHref: "about.html#achievement-programming",
-      aboutLabel: "AI Olympiad & programming",
-    },
-    {
-      id: "diplomacy",
-      title: "Finding a voice at the table",
-      kicker: "CHECKPOINT 02 · DIPLOMACY",
-      copy: "After representing Syria at ADASIMUN’23, Fidan co-chaired ModelCOP29, moderated XXI IMUN, and returned as ADASIMUN’24 Secretary-General.",
-      aboutHref: "about.html#achievement-diplomacy",
-      aboutLabel: "Model United Nations journey",
-    },
-    {
-      id: "leadership",
-      title: "A campaign reaching 10,000",
-      kicker: "CHECKPOINT 03 · LEADERSHIP",
-      copy: "Fidan ran for ADA School Student Council president. The Vote Fidan campaign account reached 10,000 people on Instagram.",
-      aboutHref: "about.html#achievement-leadership",
-      aboutLabel: "Vote Fidan campaign",
-    },
-    {
-      id: "languages",
-      title: "One day at a time",
-      kicker: "CHECKPOINT 04 · LANGUAGES",
-      copy: "A 751-day German Duolingo streak is recorded in Fidan’s About-page screenshot—a small daily practice that adds up.",
-      aboutHref: "about.html#achievement-languages",
-      aboutLabel: "German learning streak",
-    },
-    {
-      id: "creativity",
-      title: "Research becomes something real",
-      kicker: "CHECKPOINT 05 · CREATIVITY",
-      copy: "Fidan compared four beginner sculpture resources, then designed a learning website with tutorials, tips, and information about sculptors.",
-      aboutHref: "about.html#achievement-creativity",
-      aboutLabel: "Sculpture website & research",
-    },
+    { id: "piano", flag: "PIANO", icon: "♪", title: "Keys to my story", copy: "I started playing piano in first grade. Music has been part of my life ever since." },
+    { id: "volleyball", flag: "VOLLEYBALL", icon: "🏐", title: "Above the net", copy: "I am a professional volleyball player. My sport is a place for teamwork, focus and determination." },
+    { id: "skiing", flag: "SKIING", icon: "⛷", title: "Where I feel free", copy: "Skiing is one of my passions. The mountains are the inspiration for this very game.", image: "ada-ski-resort.webp", alt: "Illustrated snowy ADA ski resort" },
+    { id: "creativity", flag: "SCULPTURE", icon: "✦", title: "Ideas in clay", copy: "I researched beginner sculpture resources and designed a website to help others learn the craft.", image: "sculpture-home.png", alt: "My sculpture learning website", aboutHref: "about.html#achievement-creativity", documentHref: "assets/docs/sculpture-research.pdf", shared: "creativity" },
+    { id: "programming", flag: "CODING", icon: "⌘", title: "From sixth grade to AI", copy: "I started coding in sixth grade and won an AI Olympiad with a Telegram bot that creates images from text prompts.", aboutHref: "about.html#achievement-programming", shared: "programming" },
+    { id: "diplomacy", flag: "MY VOICE", icon: "◈", title: "A voice at the table", copy: "I represented Syria at ADASIMUN’23, co-chaired ModelCOP29, moderated XXI IMUN and became ADASIMUN’24 Secretary-General.", image: "mun-debate-photo.png", alt: "My Model UN debate", aboutHref: "about.html#achievement-diplomacy", shared: "diplomacy" },
+    { id: "leadership", flag: "LEADERSHIP", icon: "★", title: "10,000 connections", copy: "My Vote Fidan Student Council campaign reached 10,000 people on Instagram.", image: "vote-fidan-portrait.png", alt: "My student council campaign portrait", aboutHref: "about.html#achievement-leadership", shared: "leadership" },
+    { id: "ada", flag: "ADA UNIVERSITY", icon: "◆", title: "The next chapter", copy: "I study Computer Science at ADA University, where I keep building, learning and exploring.", image: "profile.jpg", alt: "Portrait of Fidan Huseynzade", aboutHref: "about.html" },
   ];
-  const storyResumeItems = [
-    {
-      title: "Mathematics Olympiad",
-      copy: "Fidan is a Mathematics Olympiad winner who enjoys looking for patterns and reconsidering a first approach.",
-      href: "about.html#achievement-mathematics",
-      link: "Mathematics achievement",
-    },
-    ...storyChapters.slice(0, 4).map((chapter) => ({
-      title: chapter.aboutLabel,
-      copy: chapter.copy,
-      href: chapter.aboutHref,
-      link: "Read this achievement",
-    })),
-    {
-      title: "Sculpture website & research",
-      copy: storyChapters[4].copy,
-      href: storyChapters[4].aboutHref,
-      link: "Explore sculpture achievement",
-      documentHref: "assets/docs/sculpture-research.pdf",
-    },
-    {
-      title: "EV3 robotics",
-      copy: "Fidan worked on a JavaScript program using EV3 color-sensor reflected-light readings to guide a robot along a black tape line.",
-      href: "about.html#achievement-robotics",
-      link: "Explore robotics achievement",
-      projectHref: "projects.html#project-robotics",
-    },
-  ];
-  const storyStampLabels = {
-    programming: "Programming",
-    diplomacy: "Diplomacy",
-    leadership: "Leadership",
-    languages: "Languages",
-    creativity: "Creativity",
-    robotics: "Robotics",
-  };
+  const storyStampNames = storyChapters.map(chapter => chapter.id);
+  const storyStampLabels = Object.fromEntries(storyChapters.map(chapter => [chapter.id, chapter.flag]));
 
   function readStoryStamps() {
     try {
@@ -177,8 +110,7 @@
     snow: [], keys: new Set(), muted: false, lastTime: 0, toastTimer: 0,
     clouds: [], finishStats: null, carveSoundCooldown: 0, previousSteer: 0, powderAccumulator: 0,
     soundVolume: 70, musicVolume: 38, musicStep: 0, nextMusicTime: 0, musicStarted: false,
-    storyMode: new URLSearchParams(window.location.search).get("mode") === "story",
-    storyCheckpointIndex: 0, storyStamps: readStoryStamps(), storyNotificationTimer: 0,
+    storyStamps: readStoryStamps(), storyNotificationTimer: 0,
   };
   let audioContext = null;
   let masterGain = null;
@@ -191,7 +123,6 @@
   const height = 720;
   const horizon = 300;
   const viewDistance = 650;
-  const storyCheckpoints = [0.14, 0.32, 0.5, 0.68, 0.86];
 
   function getAudioOutput() {
     audioContext ??= new window.AudioContext();
@@ -229,7 +160,7 @@
     const objects = [];
     for (let i = 0; i < level.gates; i += 1) {
       const distance = 115 + i * (level.length - 230) / level.gates;
-      objects.push({ type: "gate", distance, x: Math.sin(i * 1.7 + levelIndex) * .24, halfWidth: .34, passed: false });
+      objects.push({ type: "gate", primaryGate: true, distance, x: Math.sin(i * 1.7 + levelIndex) * .24, halfWidth: .34, passed: false });
       if (i % 2 === 0) objects.push({ type: "token", distance: distance + 36, x: (randomAt() - .5) * 1.35, passed: false });
       if (i % 4 === 1) objects.push({ type: "boost", distance: distance + 82, x: (randomAt() - .5) * 1.45, passed: false });
       if (levelIndex > 0 && i % 2 === 1) objects.push({ type: "ramp", distance: distance + 55, x: (randomAt() - .5) * .8, passed: false });
@@ -243,6 +174,15 @@
       objects.push({ type: "fountain", distance, x: (distance % 2 ? -1 : 1) * 1.22, passed: false });
     }
     objects.sort((a, b) => a.distance - b.distance);
+    {
+      const gates = objects.filter(object => object.type === "gate" && object.primaryGate);
+      storyChapters.forEach((chapter, i) => {
+        const gate = gates[Math.round(i * (gates.length - 1) / (storyChapters.length - 1))];
+        gate.chapter = i;
+        gate.halfWidth = .48;
+        gate.x *= .65;
+      });
+    }
     state.objects = objects;
     state.snow = Array.from({ length: 145 }, () => ({
       x: randomAt() * width, y: randomAt() * height, size: randomAt() * 2 + .5,
@@ -344,7 +284,7 @@
       const seal = document.createElement("span");
       seal.className = "snow-story__stamp-seal";
       seal.setAttribute("aria-hidden", "true");
-      seal.textContent = state.storyStamps.has(stamp) ? "✦" : "◇";
+      seal.textContent = state.storyStamps.has(stamp) ? storyChapters.find(chapter => chapter.id === stamp).icon : "◇";
       const label = document.createElement("span");
       label.textContent = storyStampLabels[stamp];
       const status = document.createElement("span");
@@ -357,33 +297,44 @@
 
   function renderStoryResume() {
     ui.storyResumeAchievements.replaceChildren();
-    storyResumeItems.forEach((achievement) => {
+    storyChapters.forEach((achievement, index) => {
       const card = document.createElement("article");
-      card.className = "story-resume__achievement";
+      const earned = state.storyStamps.has(achievement.id);
+      card.className = "story-resume__achievement" + (earned ? " is-earned" : " is-locked");
+      const stamp = document.createElement("span");
+      stamp.className = "resume-stamp";
+      stamp.textContent = earned ? achievement.icon + "  STAMP " + String(index + 1).padStart(2, "0") : "◇  UNDISCOVERED";
       const title = document.createElement("h4");
-      title.textContent = achievement.title;
+      title.textContent = earned ? achievement.title : achievement.flag;
       const copy = document.createElement("p");
-      copy.textContent = achievement.copy;
-      const link = document.createElement("a");
-      link.href = achievement.href;
-      link.textContent = `${achievement.link} ↗`;
-      card.append(title, copy, link);
-      if (achievement.documentHref) {
-        const documentLink = document.createElement("a");
-        documentLink.href = achievement.documentHref;
-        documentLink.target = "_blank";
-        documentLink.rel = "noopener noreferrer";
-        documentLink.textContent = "Read the 40-page research ↗";
-        card.append(documentLink);
+      copy.textContent = earned ? achievement.copy : "Ski through this flag to unlock the chapter.";
+      card.append(stamp, title, copy);
+      if (earned && achievement.image) {
+        const photo = document.createElement("img");
+        photo.src = "assets/img/" + achievement.image;
+        photo.alt = achievement.alt;
+        photo.loading = "lazy";
+        card.append(photo);
       }
-      if (achievement.projectHref) {
-        const projectLink = document.createElement("a");
-        projectLink.href = achievement.projectHref;
-        projectLink.textContent = "View the project ↗";
-        card.append(projectLink);
+      if (earned && achievement.aboutHref) {
+        const link = document.createElement("a");
+        link.href = achievement.aboutHref;
+        link.textContent = "Explore achievement ↗";
+        card.append(link);
+      }
+      if (earned && achievement.documentHref) {
+        const link = document.createElement("a");
+        link.href = achievement.documentHref;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Read the 40-page research ↗";
+        card.append(link);
       }
       ui.storyResumeAchievements.append(card);
     });
+    document.querySelector("[data-resume-summary]").textContent =
+      state.storyStamps.size + " / " + storyChapters.length + " chapters collected · " +
+      (state.storyStamps.size === storyChapters.length ? "Complete résumé unlocked!" : "Replay to discover missed chapters.");
   }
 
   function showStoryCheckpoint(index) {
@@ -393,12 +344,24 @@
     if (!alreadyCollected) {
       state.storyStamps.add(chapter.id);
       persistStoryStamps();
+      if (chapter.shared) {
+        try {
+          const key = "fidan-about-alpine-passport-v1";
+          const previous = JSON.parse(localStorage.getItem(key) || '{"version":1,"stamps":[]}');
+          const allowed = ["programming", "diplomacy", "leadership", "languages", "creativity", "robotics"];
+          const stamps = new Set(Array.isArray(previous.stamps) ? previous.stamps.filter(stamp => allowed.includes(stamp)) : []);
+          stamps.add(chapter.shared);
+          localStorage.setItem(key, JSON.stringify({version: 1, stamps: [...stamps]}));
+        } catch { /* Story collection still works without storage. */ }
+      }
     }
     renderStoryPassport();
     ui.storyCard.hidden = false;
-    ui.storyCardKicker.textContent = alreadyCollected
-      ? `${chapter.kicker} · PASSPORT STAMP REVISITED`
-      : chapter.kicker;
+    ui.storyCardKicker.textContent = "CHAPTER " + String(index + 1).padStart(2, "0") + " · " + chapter.flag;
+    const photo = document.querySelector("[data-story-card-photo]");
+    photo.hidden = !chapter.image;
+    if (chapter.image) { photo.src = "assets/img/" + chapter.image; photo.alt = chapter.alt; }
+    document.querySelector(".snow-story__card-crystal").textContent = chapter.icon;
     ui.storyCardTitle.textContent = chapter.title;
     ui.storyCardCopy.textContent = chapter.copy;
     ui.storyCardStamp.textContent = alreadyCollected ? "Already collected" : "✦ Stamp added to your passport";
@@ -408,54 +371,20 @@
     window.clearTimeout(state.storyNotificationTimer);
     state.storyNotificationTimer = window.setTimeout(() => {
       ui.storyCard.classList.remove("is-visible");
-      window.setTimeout(() => { ui.storyCard.hidden = true; }, 400);
+      ui.storyCard.hidden = true;
     }, 6500);
   }
 
-  function processStoryCheckpoints() {
-    if (!state.storyMode) return;
-    const progress = state.distance / levels[state.level].length;
-    while (
-      state.storyCheckpointIndex < storyCheckpoints.length
-      && progress >= storyCheckpoints[state.storyCheckpointIndex]
-    ) {
-      showStoryCheckpoint(state.storyCheckpointIndex);
-      state.storyCheckpointIndex += 1;
-    }
-  }
-
   function showMenuOverlay() {
-    ui.modePicker.hidden = false;
     ui.storyResume.hidden = true;
     ui.picker.hidden = false;
     renderLevelPicker();
-    if (state.storyMode) {
-      showOverlay(
-        "Your story,<br><em>one turn at a time.</em>",
-        "Ski through five real achievement checkpoints, collect six passport stamps, and reach ADA University. Choose any course and use the usual controls.",
-        "Start story run",
-        () => startRun(),
-      );
-    } else {
-      showOverlay(
-        "Lights out.<br><em>Skis on.</em>",
-        "Find your line through the ADA winter festival. String tricks together, thread the gates, and stay ahead of the storm.",
-        "Start the run",
-        () => startRun(),
-      );
-    }
-  }
-
-  function setStoryMode(enabled) {
-    state.storyMode = enabled;
-    ui.modePicker.querySelectorAll("[data-mode-choice]").forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.modeChoice === (enabled ? "story" : "regular")));
-    });
-    if (state.mode !== "playing" && state.mode !== "arriving" && state.mode !== "paused") {
-      state.mode = "menu";
-      ui.storyUi.hidden = true;
-      showMenuOverlay();
-    }
+    showOverlay(
+      "Ski through<br><em>my résumé.</em>",
+      "Eight milestones. One mountain. My story. Pass through the labeled red and blue gates to reveal my passions and achievements.",
+      "Start résumé adventure",
+      () => startRun(),
+    );
   }
 
   function showToast(message) {
@@ -701,15 +630,13 @@
     state.previousSteer = 0;
     state.carveSoundCooldown = 0;
     state.powderAccumulator = 0;
-    state.storyCheckpointIndex = 0;
     state.particles = [];
     state.finishStats = null;
     state.mode = "playing";
     createWorld(levelIndex);
     ui.picker.hidden = true;
-    ui.modePicker.hidden = true;
     ui.storyResume.hidden = true;
-    ui.storyUi.hidden = !state.storyMode;
+    ui.storyUi.hidden = false;
     ui.storyPassport.hidden = true;
     ui.storyPassportToggle.setAttribute("aria-expanded", "false");
     ui.storyCard.hidden = true;
@@ -815,6 +742,7 @@
           state.gatesPassed += 1;
           addCombo();
           award(180, "GATE THREAD!", "gate");
+          if (Number.isInteger(object.chapter)) showStoryCheckpoint(object.chapter);
         } else {
           object.gateSide = "missed";
           state.combo = 1;
@@ -856,14 +784,9 @@
     if (state.mode !== "playing" && state.mode !== "arriving") return;
     state.score = Math.round(state.score);
     state.mode = won ? "finished" : "lost";
-    const storyComplete = state.storyMode && won && state.storyCheckpointIndex === storyChapters.length;
-    if (storyComplete && !state.storyStamps.has("robotics")) {
-      state.storyStamps.add("robotics");
-      persistStoryStamps();
-    }
+    const storyComplete = won;
     ui.storyUi.hidden = true;
-    ui.modePicker.hidden = false;
-    ui.storyResume.hidden = storyComplete;
+    ui.storyResume.hidden = !storyComplete;
     if (storyComplete) {
       renderStoryPassport();
       renderStoryResume();
@@ -905,15 +828,14 @@
       ? `${levels[state.level].name} complete. Score ${finalScore.toLocaleString()} · ${state.trickCount} tricks · ${state.gatesPassed} gates · ${state.tokens} ADA tokens. ${medal} medal.`
       : `You scored ${finalScore.toLocaleString()} with ${state.trickCount} tricks. ${state.level === 2 ? "The avalanche rolled over the trail." : "Take a breath, pick your line, and try again."}`;
     const finishCopy = storyComplete
-      ? `${levels[state.level].name} complete. You collected all five journey checkpoints and finished with ${state.trickCount} tricks, ${state.gatesPassed} gates, and ${state.tokens} ADA tokens. Your full résumé is unlocked below.`
+      ? `${levels[state.level].name} complete. You reached ADA University with ${state.storyStamps.size} of eight résumé chapters collected. Explore your collection below.`
       : won
       ? `${copy} You reached ADA University.`
       : copy;
-    ui.picker.hidden = storyComplete;
+    ui.picker.hidden = false;
     renderLevelPicker();
-    const next = won && !state.storyMode && state.level < levels.length - 1;
-    showOverlay(title, finishCopy, storyComplete ? "Ski the story again" : won && next ? "Next run" : won ? "Ski again" : "Try again", () => {
-      startRun(won && next ? state.level + 1 : state.selectedLevel);
+    showOverlay(title, finishCopy, storyComplete ? "Ski the story again" : "Try again", () => {
+      startRun(state.selectedLevel);
     });
     ui.storyResume.hidden = !storyComplete;
   }
@@ -928,6 +850,11 @@
     ui.progress.textContent = `${Math.floor(progress)}%`;
     ui.progressBar.style.width = `${progress}%`;
     ui.tokens.textContent = String(state.tokens).padStart(2, "0");
+    {
+      const next = state.objects.find(object => Number.isInteger(object.chapter) && !object.passed);
+      const target = document.querySelector("[data-story-next]");
+      target.textContent = next ? storyChapters[next.chapter].flag + " · " + Math.max(0, Math.round(next.distance - state.distance)) + " m" : "FINISH · ADA UNIVERSITY";
+    }
     ui.mapPlayer.style.left = `${50 + state.x * 40}%`;
     ui.mapMarker.style.top = `${Math.max(1, 26 - (state.distance / level.length) * 24)}px`;
   }
@@ -967,7 +894,6 @@
       state.previousSteer = steer;
 
       state.distance += state.speed * dt;
-      processStoryCheckpoints();
       state.resortSkiers.forEach((npc) => {
         npc.distance += npc.pace * dt;
         if (npc.distance - state.distance < -45) {
@@ -1437,6 +1363,23 @@
           [right, p.y - tall + fabricHeight + fabricWave * .55],
           [left, p.y - tall + fabricHeight],
         ], gateColor);
+        if (Number.isInteger(object.chapter)) {
+          const chapter = storyChapters[object.chapter];
+          const fontSize = Math.max(4, Math.min(fabricHeight * .48, (right - left - 8) / (chapter.flag.length * .65)));
+          ctx.save();
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#fff";
+          ctx.shadowColor = "rgba(0,0,0,.65)";
+          ctx.shadowBlur = 2 * s;
+          ctx.font = `800 ${fontSize}px sans-serif`;
+          ctx.fillText(chapter.flag, p.x, p.y - tall + fabricHeight * .61 + fabricWave * .35, right - left - 4);
+          if (fabricHeight > 16) {
+            ctx.font = `800 ${Math.max(6, fabricHeight * .28)}px sans-serif`;
+            ctx.fillText(chapter.icon + "  " + String(object.chapter + 1).padStart(2, "0"), p.x, p.y - tall + fabricHeight * .22, right - left - 4);
+          }
+          ctx.restore();
+        }
         ctx.strokeStyle = "rgba(255,255,255,.17)";
         ctx.lineWidth = Math.max(.6, s);
         ctx.beginPath();
@@ -1811,16 +1754,15 @@
       if (state.mode === "playing") {
         state.mode = "paused";
         ui.picker.hidden = true;
-        ui.modePicker.hidden = true;
         ui.storyUi.hidden = true;
         showOverlay("Take a<br><em>breather.</em>", "Your run is paused. The mountain can wait a moment.", "Resume run", () => {
           state.mode = "playing";
-          ui.storyUi.hidden = !state.storyMode;
+          ui.storyUi.hidden = false;
           hideOverlay();
         });
       } else if (state.mode === "paused") {
         state.mode = "playing";
-        ui.storyUi.hidden = !state.storyMode;
+        ui.storyUi.hidden = false;
         hideOverlay();
       }
     } else if (name === "restart") {
@@ -1857,12 +1799,6 @@
 
   document.querySelectorAll("[data-action]").forEach((button) => {
     button.addEventListener("click", () => action(button.dataset.action));
-  });
-  ui.modePicker.querySelectorAll("[data-mode-choice]").forEach((button) => {
-    button.addEventListener("click", () => {
-      setStoryMode(button.dataset.modeChoice === "story");
-      playSound("select");
-    });
   });
   ui.storyPassportToggle.addEventListener("click", () => {
     const expanded = ui.storyPassportToggle.getAttribute("aria-expanded") !== "true";
@@ -1917,9 +1853,6 @@
   updateRecordDisplay();
   renderLevelPicker();
   renderStoryPassport();
-  ui.modePicker.querySelectorAll("[data-mode-choice]").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.modeChoice === (state.storyMode ? "story" : "regular")));
-  });
   createWorld(0);
   showMenuOverlay();
   requestAnimationFrame(frame);
